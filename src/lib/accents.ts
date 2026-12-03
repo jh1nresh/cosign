@@ -2,11 +2,8 @@ import { CoverAccent, ProposalStatus } from "./types";
 
 export interface AccentTheme {
   label: string;
-  heroBg: string;
-  heroText: string;
-  heroMuted: string;
-  badgeBg: string;
-  badgeText: string;
+  ruleColor: string;
+  accentText: string;
   swatchHex: string;
   buttonBg: string;
   buttonHover: string;
@@ -14,89 +11,135 @@ export interface AccentTheme {
 
 export const ACCENT_THEMES: Record<CoverAccent, AccentTheme> = {
   veridian: {
-    label: "Veridian",
-    heroBg: "bg-[#113A28]",
-    heroText: "text-[#FAF9F6]",
-    heroMuted: "text-[#C7DDD1]",
-    badgeBg: "bg-[#FAF9F6]/12",
-    badgeText: "text-[#E6F2EC]",
-    swatchHex: "#113A28",
-    buttonBg: "bg-[#14532D]",
-    buttonHover: "hover:bg-[#0F3F22]",
+    label: "Brass",
+    ruleColor: "#C9A66B",
+    accentText: "text-[#8C6A2E]",
+    swatchHex: "#C9A66B",
+    buttonBg: "bg-[#1F1B16]",
+    buttonHover: "hover:bg-[#322C24]",
   },
   obsidian: {
-    label: "Obsidian",
-    heroBg: "bg-[#141413]",
-    heroText: "text-[#FAF9F6]",
-    heroMuted: "text-[#B8B4AC]",
-    badgeBg: "bg-[#FAF9F6]/10",
-    badgeText: "text-[#E7E5E4]",
-    swatchHex: "#141413",
-    buttonBg: "bg-[#141413]",
-    buttonHover: "hover:bg-[#292524]",
+    label: "Charcoal",
+    ruleColor: "#1F1B16",
+    accentText: "text-[#1F1B16]",
+    swatchHex: "#1F1B16",
+    buttonBg: "bg-[#1F1B16]",
+    buttonHover: "hover:bg-[#322C24]",
   },
   terracotta: {
-    label: "Terracotta",
-    heroBg: "bg-[#7C2D12]",
-    heroText: "text-[#FAF9F6]",
-    heroMuted: "text-[#F3D5C8]",
-    badgeBg: "bg-[#FAF9F6]/12",
-    badgeText: "text-[#FFF1EB]",
-    swatchHex: "#7C2D12",
-    buttonBg: "bg-[#9A3412]",
-    buttonHover: "hover:bg-[#7C2D12]",
+    label: "Sienna",
+    ruleColor: "#9A5B3A",
+    accentText: "text-[#8A4E2F]",
+    swatchHex: "#9A5B3A",
+    buttonBg: "bg-[#1F1B16]",
+    buttonHover: "hover:bg-[#322C24]",
   },
   cobalt: {
-    label: "Cobalt",
-    heroBg: "bg-[#172554]",
-    heroText: "text-[#FAF9F6]",
-    heroMuted: "text-[#C7D2FE]",
-    badgeBg: "bg-[#FAF9F6]/12",
-    badgeText: "text-[#E0E7FF]",
-    swatchHex: "#172554",
-    buttonBg: "bg-[#1E3A8A]",
-    buttonHover: "hover:bg-[#172554]",
+    label: "Slate",
+    ruleColor: "#475569",
+    accentText: "text-[#334155]",
+    swatchHex: "#475569",
+    buttonBg: "bg-[#1F1B16]",
+    buttonHover: "hover:bg-[#322C24]",
   },
   espresso: {
-    label: "Espresso",
-    heroBg: "bg-[#3B261A]",
-    heroText: "text-[#FAF9F6]",
-    heroMuted: "text-[#DECAC0]",
-    badgeBg: "bg-[#FAF9F6]/12",
-    badgeText: "text-[#F5EAE4]",
-    swatchHex: "#3B261A",
-    buttonBg: "bg-[#4A2F20]",
-    buttonHover: "hover:bg-[#3B261A]",
+    label: "Umber",
+    ruleColor: "#6B4E3D",
+    accentText: "text-[#5C4030]",
+    swatchHex: "#6B4E3D",
+    buttonBg: "bg-[#1F1B16]",
+    buttonHover: "hover:bg-[#322C24]",
   },
 };
 
 export const STATUS_STYLES: Record<
   ProposalStatus,
-  { label: string; badge: string; dot: string }
+  {
+    label: string;
+    dotDark: string;
+    textDark: string;
+    dotPaper: string;
+    textPaper: string;
+  }
 > = {
   draft: {
     label: "Draft",
-    badge: "bg-[#F2EFE9] text-[#57534E] border-[#E5E0D8]",
-    dot: "bg-[#A8A29E]",
+    dotDark: "bg-[#85858B]",
+    textDark: "text-[#A1A1A6]",
+    dotPaper: "bg-[#7B7266]",
+    textPaper: "text-[#5E554A]",
   },
   sent: {
     label: "Sent",
-    badge: "bg-[#EEF2FF] text-[#3730A3] border-[#C7D2FE]",
-    dot: "bg-[#4F46E5]",
+    dotDark: "bg-[#A1A1A6]",
+    textDark: "text-[#EDEDED]",
+    dotPaper: "bg-[#5E554A]",
+    textPaper: "text-[#1F1B16]",
   },
   viewed: {
     label: "Viewed",
-    badge: "bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]",
-    dot: "bg-[#D97706]",
+    dotDark: "bg-[#C9A66B]",
+    textDark: "text-[#C9A66B]",
+    dotPaper: "bg-[#8C6A2E]",
+    textPaper: "text-[#8C6A2E]",
   },
   signed: {
     label: "Signed",
-    badge: "bg-[#DCFCE7] text-[#166534] border-[#BBF7D0]",
-    dot: "bg-[#16A34A]",
+    dotDark: "bg-[#4CC38A]",
+    textDark: "text-[#4CC38A]",
+    dotPaper: "bg-[#16A34A]",
+    textPaper: "text-[#15803D]",
   },
   paid: {
-    label: "Deposit Paid",
-    badge: "bg-[#14532D] text-[#FAF9F6] border-[#14532D]",
-    dot: "bg-[#86EFAC]",
+    label: "Deposit paid",
+    dotDark: "bg-[#4CC38A]",
+    textDark: "text-[#4CC38A]",
+    dotPaper: "bg-[#16A34A]",
+    textPaper: "text-[#15803D]",
   },
 };
+
+/**
+ * Formats integer cents as uniform whole currency units for dashboard summaries and charts
+ * so figures never mix decimals and whole numbers on the same screen.
+ */
+export function formatWholeDollars(cents: number, currency = "USD"): string {
+  const safeCents = Number.isFinite(cents) ? Math.trunc(cents) : 0;
+  const negative = safeCents < 0;
+  const roundedDollars = Math.round(Math.abs(safeCents) / 100);
+  const symbol = currency === "EUR" ? "€" : currency === "GBP" ? "£" : "$";
+  return `${negative ? "-" : ""}${symbol}${roundedDollars.toLocaleString("en-US")}`;
+}
+
+/**
+ * Normalizes legacy uppercase section eyebrows (e.g. "01 / EXECUTIVE SUMMARY")
+ * into quiet sentence case ("01 · Executive summary") without mutating stored data.
+ */
+export function formatArchitecturalEyebrow(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+
+  const normalized = trimmed.replace(/\s*\/\s*/g, " · ");
+  const isAllCaps =
+    normalized === normalized.toUpperCase() && /[A-Z]/.test(normalized);
+  if (!isAllCaps) return normalized;
+
+  return normalized
+    .split(" · ")
+    .map((segment) => {
+      const lower = segment.toLowerCase();
+      return lower.replace(/[a-z]/, (c) => c.toUpperCase());
+    })
+    .join(" · ");
+}
+
+/**
+ * Removes trailing periods from single-sentence display headings.
+ */
+export function stripTrailingPeriod(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed.endsWith(".")) return trimmed;
+  // Keep period if multiple sentences exist
+  if (trimmed.slice(0, -1).includes(". ")) return trimmed;
+  return trimmed.slice(0, -1);
+}

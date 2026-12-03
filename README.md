@@ -3,6 +3,10 @@
 **The open-source Qwilr & PandaDoc alternative for agencies, design studios, and consultants.**  
 Ship architectural web proposals with client-selectable scope add-ons, tamper-evident SHA-256 e-signatures, and instant Stripe deposit checkout—self-hosted in 60 seconds with zero per-seat tax.
 
+![Cosine landing page and interactive proposal preview](./docs/cosign-landing-unslop.png)
+
+![Cosine client proposal monograph](./docs/cosign-proposal-unslop.png)
+
 ---
 
 ## Why Cosine?

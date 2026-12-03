@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Lock } from "lucide-react";
+import { ArrowLeft, Lock } from "lucide-react";
 
 interface AdminAuthGateProps {
   onAuthenticated: () => void;
@@ -25,29 +25,29 @@ export function AdminAuthGate({ onAuthenticated }: AdminAuthGateProps) {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Invalid admin token.");
+        setError(data.error || "Invalid studio token");
         return;
       }
       onAuthenticated();
     } catch {
-      setError("Network error while verifying token.");
+      setError("Network error while verifying token");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6] px-6">
-      <div className="w-full max-w-md rounded-2xl border border-[#DDD6CA] bg-white p-8 shadow-sm">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14532D] text-[#FAF9F6]">
-          <Lock className="h-5 w-5" />
+    <div className="flex min-h-screen items-center justify-center bg-[#141415] px-6 text-[#EDEDED]">
+      <div className="w-full max-w-md rounded-[16px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-8">
+        <div className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#EDEDED]/[0.10] bg-[#232325] text-[#EDEDED]">
+          <Lock className="h-4 w-4 text-[#C9A66B]" strokeWidth={1.5} />
         </div>
-        <h1 className="mt-5 font-editorial text-3xl font-normal text-[#141413]">
-          Unlock Agency Studio
+        <h1 className="mt-5 text-[24px] leading-tight font-medium tracking-[-0.02em] text-[#EDEDED]">
+          Unlock agency studio
         </h1>
-        <p className="mt-2 text-sm text-[#57534E]">
+        <p className="mt-2 text-[14px] leading-6 text-[#A1A1A6]">
           This Cosine instance is protected by{" "}
-          <code className="rounded bg-[#F2EFE9] px-1.5 py-0.5 font-mono text-xs">
+          <code className="rounded-[4px] bg-[#232325] px-1.5 py-0.5 font-mono text-[12px] text-[#EDEDED]">
             COSIGN_ADMIN_TOKEN
           </code>
           . Enter your studio token to manage proposals.
@@ -55,8 +55,8 @@ export function AdminAuthGate({ onAuthenticated }: AdminAuthGateProps) {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#141413]">
-              Studio Admin Token
+            <label className="block text-[13px] font-medium text-[#A1A1A6]">
+              Studio admin token
             </label>
             <input
               type="password"
@@ -64,12 +64,12 @@ export function AdminAuthGate({ onAuthenticated }: AdminAuthGateProps) {
               value={token}
               onChange={(e) => setToken(e.target.value)}
               placeholder="Enter COSIGN_ADMIN_TOKEN"
-              className="mt-1.5 w-full rounded-lg border border-[#D6CFC4] bg-[#FAF9F6] px-3.5 py-2.5 font-mono text-sm focus:border-[#14532D] focus:bg-white focus:outline-none"
+              className="mt-2 h-10 w-full rounded-[8px] border border-[#EDEDED]/[0.10] bg-[#141415] px-3 font-mono text-[13px] text-[#EDEDED] placeholder:text-[#85858B] focus:border-[#C9A66B] focus:outline-none"
             />
           </div>
 
           {error && (
-            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+            <p className="rounded-[8px] border border-[#E5484D]/30 bg-[#E5484D]/10 px-3 py-2 text-[13px] text-[#E5484D]">
               {error}
             </p>
           )}
@@ -77,15 +77,19 @@ export function AdminAuthGate({ onAuthenticated }: AdminAuthGateProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-[#14532D] px-4 py-2.5 text-sm font-semibold text-[#FAF9F6] hover:bg-[#0F3F22] disabled:opacity-60"
+            className="h-10 w-full rounded-[8px] bg-[#EDEDED] px-4 text-[14px] font-medium text-[#0F0F10] transition-colors duration-150 hover:bg-[#DCDCE0] active:scale-[0.98] disabled:opacity-50"
           >
-            {loading ? "Verifying…" : "Unlock Studio"}
+            {loading ? "Verifying…" : "Unlock studio"}
           </button>
         </form>
 
-        <div className="mt-6 border-t border-[#EFECE6] pt-4 text-center">
-          <Link href="/" className="text-xs text-[#57534E] hover:text-[#141413]">
-            ← Return to Cosine Landing Page
+        <div className="mt-6 border-t border-[#EDEDED]/[0.08] pt-4 text-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-[13px] text-[#85858B] transition-colors duration-150 hover:text-[#EDEDED]"
+          >
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+            Return to Cosine
           </Link>
         </div>
       </div>

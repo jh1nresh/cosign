@@ -1,10 +1,33 @@
 import type { Metadata } from "next";
+import { Instrument_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-instrument-sans",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Cosine — Open-Source Interactive Proposals, E-Signatures & Deposits",
+  title: "Cosine — Interactive Web Proposals, E-Signatures & Stripe Deposits",
   description:
-    "The open-source Qwilr & PandaDoc alternative. Ship architectural web proposals with selectable scope add-ons, tamper-evident SHA-256 e-signatures, and instant Stripe deposit checkout.",
+    "Interactive web proposals with selectable scope, tamper-evident SHA-256 e-signatures, and Stripe deposits for design studios and agencies.",
 };
 
 export default function RootLayout({
@@ -13,8 +36,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-[#FAF9F6] text-[#141413] selection:bg-[#14532D]/15 selection:text-[#14532D]">
+    <html
+      lang="en"
+      className={`${instrumentSans.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#161513] font-sans text-[#EFE9DE] antialiased selection:bg-[#C9A66B]/25 selection:text-[#EFE9DE]">
         {children}
       </body>
     </html>

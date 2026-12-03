@@ -4,367 +4,367 @@ import {
   Check,
   CreditCard,
   FileSignature,
-  LayoutDashboard,
   Lock,
   Server,
-  Sparkles,
   Terminal,
 } from "lucide-react";
 import { LandingMiniProposal } from "@/components/LandingMiniProposal";
 
 const COMPARISON_ROWS = [
   {
-    feature: "Interactive Web Proposals & Selectable Add-Ons",
-    cosine: "Included (Free)",
-    qwilr: "$35–$59 / user / mo",
-    pandadoc: "$49 / user / mo",
+    feature: "Interactive web proposals and selectable add-ons",
+    cosine: "Included",
+    qwilr: "$35–$59 / seat / mo",
+    pandadoc: "$49 / seat / mo",
   },
   {
-    feature: "Integer-Cent Pricing & Tamper-Proof Server Math",
-    cosine: "Built-in",
+    feature: "Integer-cent server pricing verification",
+    cosine: "Built in",
     qwilr: "Client-side only",
     pandadoc: "Basic tables",
   },
   {
-    feature: "E-Signature + Canonical SHA-256 Receipt Lock",
+    feature: "E-signature with canonical SHA-256 receipt lock",
     cosine: "Included",
     qwilr: "Included",
     pandadoc: "Included",
   },
   {
-    feature: "Instant Stripe Deposit Checkout on Signing",
-    cosine: "0% Cosine fee",
-    qwilr: "Business ($59/seat)",
-    pandadoc: "Business ($49/seat)",
+    feature: "Stripe deposit checkout on acceptance",
+    cosine: "0% platform fee",
+    qwilr: "Business tier ($59/seat)",
+    pandadoc: "Business tier ($49/seat)",
   },
   {
-    feature: "Self-Host via Docker / SQLite / PostgreSQL",
-    cosine: "AGPL-3.0 Open Source",
+    feature: "Self-host with Docker, SQLite, or PostgreSQL",
+    cosine: "AGPL-3.0 open source",
     qwilr: "Closed SaaS",
     pandadoc: "Closed SaaS",
   },
   {
-    feature: "5-Person Agency Annual Cost",
-    cosine: "$0 self-host · $348 Cloud Pro",
-    qwilr: "$2,100 – $3,540 / yr",
+    feature: "5-person studio annual cost",
+    cosine: "$0 self-hosted · $348 Cloud Pro",
+    qwilr: "$2,100–$3,540 / yr",
     pandadoc: "$2,940 / yr",
+  },
+];
+
+const WORKFLOW_PILLARS = [
+  {
+    icon: Lock,
+    title: "Tamper-proof integer-cent pricing",
+    body: "Clients toggle optional scope and adjust bounded quantities live. The server recomputes every subtotal, tax rate, and deposit in integer cents with BigInt half-up rounding.",
+  },
+  {
+    icon: FileSignature,
+    title: "Cryptographic e-signature receipts",
+    body: "Capture drawn canvas ink or typed acceptance. Signing seals a canonical SHA-256 JSON payload with IP, timestamp, and locked line items, preventing post-sign edits.",
+  },
+  {
+    icon: CreditCard,
+    title: "Stripe deposit on signing",
+    body: "Collect 50% or any custom deposit percentage right after signature through Stripe Checkout and HMAC-verified idempotent webhooks, or run the built-in local simulator.",
+  },
+  {
+    icon: Server,
+    title: "Zero-config studio self-hosting",
+    body: "Starts immediately on embedded WAL SQLite with seeded agency proposals, or connects to PostgreSQL using the included production schema and Docker configuration.",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#141413]">
-      {/* Architectural Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-[#E5E0D8] bg-[#FAF9F6]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14532D] font-editorial text-lg font-medium text-[#FAF9F6]">
+    <div className="min-h-screen bg-[#161513] text-[#EFE9DE]">
+      {/* Quiet Architectural Navigation */}
+      <header className="sticky top-0 z-30 border-b border-[#EFE9DE]/[0.08] bg-[#161513]/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A66B]/60 rounded-[6px]"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-[#EFE9DE]/20 bg-[#1C1A18] font-editorial text-[16px] leading-none font-normal text-[#EFE9DE]">
               C
             </span>
-            <div className="leading-none">
-              <span className="text-base font-bold tracking-tight text-[#141413]">
-                Cosine
-              </span>
-              <span className="ml-2 hidden rounded border border-[#E5E0D8] bg-[#F2EFE9] px-1.5 py-0.5 font-mono text-[10px] text-[#57534E] sm:inline-block">
-                AGPL-3.0
-              </span>
-            </div>
+            <span className="text-[16px] leading-none font-medium tracking-[-0.01em] text-[#EFE9DE]">
+              Cosine
+            </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-[#57534E] md:flex">
-            <a href="#architecture" className="transition hover:text-[#141413]">
-              Architecture
+          <nav className="hidden items-center gap-8 text-[14px] font-normal text-[#AAA398] md:flex">
+            <a
+              href="#workflow"
+              className="transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#EFE9DE]"
+            >
+              Workflow
             </a>
-            <a href="#comparison" className="transition hover:text-[#141413]">
-              vs Qwilr &amp; PandaDoc
+            <a
+              href="#comparison"
+              className="transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#EFE9DE]"
+            >
+              Comparison
             </a>
-            <a href="#pricing" className="transition hover:text-[#141413]">
-              Open-Core Pricing
+            <a
+              href="#pricing"
+              className="transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#EFE9DE]"
+            >
+              Pricing
             </a>
-            <Link href="/p/demo" className="transition hover:text-[#141413]">
-              Live Demo
-            </Link>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-5">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6CFC4] bg-white px-3.5 py-2 text-xs font-semibold text-[#141413] transition hover:border-[#141413]"
+              className="text-[14px] font-normal text-[#AAA398] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#EFE9DE]"
             >
-              <LayoutDashboard className="h-3.5 w-3.5" />
               Agency Studio
             </Link>
             <Link
               href="/p/demo"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-3.5 py-2 text-xs font-semibold text-[#FAF9F6] transition hover:bg-[#0F3F22]"
+              className="inline-flex h-[34px] items-center justify-center rounded-[8px] bg-[#EFE9DE] px-4 text-[13px] font-medium text-[#161513] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E4DDD0] active:scale-[0.98]"
             >
-              Open Demo
-              <ArrowRight className="h-3.5 w-3.5" />
+              Live Demo
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Editorial Hero + Live Interactive Mini-Proposal */}
-      <section className="mx-auto max-w-6xl px-6 pt-14 pb-20 lg:pt-20">
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-6 lg:pt-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#DDD6CA] bg-white px-3 py-1 font-mono text-[11px] font-medium text-[#14532D]">
-              <Sparkles className="h-3.5 w-3.5" />
-              OPEN-SOURCE QWILR &amp; PANDADOC ALTERNATIVE
-            </div>
+      {/* Full-Bleed Architectural Scene Hero + Rising Ivory Paper Proposal */}
+      <section className="relative overflow-hidden bg-[#161513]">
+        {/* Scene backdrop: sunlit travertine arch on right, calm charcoal concrete shadow on left */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[680px] sm:h-[760px]"
+        >
+          <picture>
+            <source srcSet="/images/hero-scene.webp" type="image/webp" />
+            <img
+              src="/images/hero-scene.jpg"
+              alt=""
+              width={1376}
+              height={768}
+              fetchPriority="high"
+              className="h-full w-full object-cover object-[72%_22%] opacity-90"
+            />
+          </picture>
+          {/* Left calm shadow blend for high-contrast typography */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, #161513 0%, rgba(22,21,19,0.92) 34%, rgba(22,21,19,0.42) 60%, rgba(22,21,19,0.12) 100%)",
+            }}
+          />
+          {/* Bottom seamless blend into Warm Charcoal page surface */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(22,21,19,0.28) 0%, rgba(22,21,19,0.08) 38%, rgba(22,21,19,0.72) 76%, #161513 100%)",
+            }}
+          />
+        </div>
 
-            <h1 className="mt-6 font-editorial text-5xl leading-[1.06] font-normal tracking-tight text-[#141413] sm:text-6xl">
-              Proposals built like{" "}
-              <span className="italic text-[#14532D]">architecture</span>, signed
-              and funded in one link.
+        <div className="relative mx-auto max-w-6xl px-6 pt-14 pb-20 sm:pt-20 sm:pb-24">
+          {/* Left-aligned headline in calm architectural shadow */}
+          <div className="max-w-[600px]">
+            <h1 className="animate-fade-rise font-editorial text-[40px] leading-[1.04] font-normal tracking-[-0.03em] text-[#EFE9DE] sm:text-[56px] lg:text-[64px]">
+              Proposals built like architecture, signed and funded in one link
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#57534E] sm:text-lg">
-              Stop paying $49–$59 per seat every month to send static PDFs.
-              Cosine gives agencies and studios interactive web proposals with
-              selectable scope add-ons, tamper-evident SHA-256 e-signatures, and
-              instant Stripe deposit checkout—self-hosted in 60 seconds.
+            <p className="animate-fade-rise-delay-1 mt-5 max-w-[34rem] text-[18px] leading-[28px] font-normal text-[#AAA398]">
+              Interactive web proposals with selectable scope, SHA-256
+              e-signatures, and Stripe deposits for design studios and agencies
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="animate-fade-rise-delay-2 mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/p/demo"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#14532D] px-5 py-3 text-sm font-semibold text-[#FAF9F6] shadow-sm transition hover:bg-[#0F3F22]"
+                className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#EFE9DE] px-5 text-[14px] font-medium text-[#161513] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E4DDD0] active:scale-[0.98]"
               >
-                Explore Live Client Proposal
-                <ArrowRight className="h-4 w-4" />
+                Explore live proposal
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#D6CFC4] bg-white px-5 py-3 text-sm font-semibold text-[#141413] transition hover:border-[#141413]"
+                className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#EFE9DE]/[0.12] bg-[#262421] px-5 text-[14px] font-medium text-[#EFE9DE] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#2F2C28] active:scale-[0.98]"
               >
-                <LayoutDashboard className="h-4 w-4" />
-                Open Agency Dashboard
+                Open agency studio
               </Link>
-            </div>
-
-            {/* 1-Line Self-Host Strip */}
-            <div className="mt-9 rounded-xl border border-[#E5E0D8] bg-[#F2EFE9]/80 p-4">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#57534E] uppercase">
-                  <Terminal className="h-3.5 w-3.5 text-[#14532D]" />
-                  1-Minute Self-Host (SQLite or PostgreSQL)
-                </span>
-                <span className="font-mono text-[10px] text-[#78716C]">
-                  Docker · Node 22
-                </span>
-              </div>
-              <pre className="mt-2 overflow-x-auto font-mono text-xs text-[#141413]">
-                <code>docker compose up -d # live at http://localhost:3105</code>
-              </pre>
-            </div>
-
-            {/* Trust Micro-Metrics */}
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-[#E5E0D8] pt-6">
-              <div>
-                <p className="font-mono text-xl font-semibold tabular-nums text-[#141413]">
-                  $0
-                </p>
-                <p className="mt-0.5 text-xs text-[#57534E]">
-                  Per-seat tax self-hosted
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-xl font-semibold tabular-nums text-[#141413]">
-                  SHA-256
-                </p>
-                <p className="mt-0.5 text-xs text-[#57534E]">
-                  Immutable acceptance seal
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-xl font-semibold tabular-nums text-[#141413]">
-                  100%
-                </p>
-                <p className="mt-0.5 text-xs text-[#57534E]">
-                  Integer-cent precision
-                </p>
-              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          {/* Tactile Ivory Paper Proposal Monograph rising cleanly from lower hero */}
+          <div className="animate-fade-rise-delay-3 mt-12 sm:mt-14">
             <LandingMiniProposal />
           </div>
         </div>
       </section>
 
-      {/* Architectural Engineering Pillars */}
+      {/* 01 · Workflow */}
       <section
-        id="architecture"
-        className="border-y border-[#E5E0D8] bg-white py-20"
+        id="workflow"
+        className="border-t border-[#EFE9DE]/[0.08] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs tracking-[0.16em] text-[#14532D] uppercase">
-              01 / CRAFTED FOR DEAL VELOCITY
-            </p>
-            <h2 className="mt-3 font-editorial text-4xl font-normal tracking-tight text-[#141413]">
-              Everything between “send the proposal” and “deposit cleared.”
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[12px] tracking-[0.01em] text-[#C9A66B]">
+                01
+              </span>
+              <span className="h-px w-8 bg-[#C9A66B]/50" />
+              <span className="text-[12px] tracking-[0.01em] text-[#8A847A]">
+                Workflow
+              </span>
+            </div>
+            <h2 className="mt-4 font-editorial text-[32px] leading-[1.12] font-normal tracking-[-0.02em] text-[#EFE9DE] sm:text-[40px]">
+              Everything between sending scope and clearing the deposit
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#14532D]/10 text-[#14532D]">
-                <Lock className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 text-base font-semibold text-[#141413]">
-                Tamper-Proof Pricing
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-                Clients toggle optional add-ons and bounded quantities live. The
-                server recomputes every total and deposit strictly in integer
-                cents—zero float drift, zero client tampering.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#14532D]/10 text-[#14532D]">
-                <FileSignature className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 text-base font-semibold text-[#141413]">
-                Cryptographic E-Sign
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-                Drawn HTML5 canvas or calligraphic typed signature. Acceptance
-                seals a canonical SHA-256 receipt with IP, timestamp, and locked
-                line items—blocking any post-sign mutation.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#14532D]/10 text-[#14532D]">
-                <CreditCard className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 text-base font-semibold text-[#141413]">
-                Stripe Deposit Flow
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-                Collect 50% (or any custom %) immediately after signing via real
-                Stripe Checkout + HMAC-verified idempotent webhooks, or run the
-                built-in local simulator with zero keys.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#14532D]/10 text-[#14532D]">
-                <Server className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 text-base font-semibold text-[#141413]">
-                Zero-Config Self-Host
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-                Boots instantaneously on embedded WAL SQLite with seeded agency
-                templates, or connect PostgreSQL with the bundled production
-                schema and Dockerfile.
-              </p>
-            </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {WORKFLOW_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="rounded-[12px] border border-[#EFE9DE]/[0.08] bg-[#1C1A18] p-6"
+                >
+                  <Icon
+                    className="h-4 w-4 text-[#8A847A]"
+                    strokeWidth={1.5}
+                  />
+                  <h3 className="mt-4 text-[15px] leading-6 font-medium text-[#EFE9DE]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-6 text-[#AAA398]">
+                    {pillar.body}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Comparison vs Qwilr & PandaDoc */}
-      <section id="comparison" className="mx-auto max-w-6xl px-6 py-20">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="font-mono text-xs tracking-[0.16em] text-[#14532D] uppercase">
-              02 / HONEST COMPARISON
+      {/* 02 · Comparison */}
+      <section
+        id="comparison"
+        className="border-t border-[#EFE9DE]/[0.08] py-20 sm:py-24"
+      >
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-[12px] tracking-[0.01em] text-[#C9A66B]">
+                  02
+                </span>
+                <span className="h-px w-8 bg-[#C9A66B]/50" />
+                <span className="text-[12px] tracking-[0.01em] text-[#8A847A]">
+                  Comparison
+                </span>
+              </div>
+              <h2 className="mt-4 font-editorial text-[32px] leading-[1.12] font-normal tracking-[-0.02em] text-[#EFE9DE] sm:text-[40px]">
+                Built for studios leaving per-seat proposal software
+              </h2>
+            </div>
+            <p className="max-w-md text-[14px] leading-6 text-[#AAA398]">
+              Per-seat proposal pricing penalizes growing teams. Cosine charges
+              zero per-seat tax when self-hosted and one flat workspace rate on
+              Cloud Pro.
             </p>
-            <h2 className="mt-3 font-editorial text-4xl font-normal tracking-tight text-[#141413]">
-              Why agencies leave Qwilr &amp; PandaDoc.
-            </h2>
           </div>
-          <p className="max-w-md text-sm text-[#57534E]">
-            Per-seat proposal pricing penalizes growing studios. Cosine charges
-            zero per-seat tax when self-hosted and one flat workspace fee on
-            Cloud Pro.
-          </p>
-        </div>
 
-        <div className="mt-10 overflow-hidden rounded-2xl border border-[#DDD6CA] bg-white">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-[#E5E0D8] bg-[#F2EFE9] font-mono text-xs tracking-wider text-[#57534E] uppercase">
-                  <th className="px-6 py-4">Capability</th>
-                  <th className="bg-[#14532D] px-6 py-4 text-[#FAF9F6]">
-                    Cosine (Open Source)
-                  </th>
-                  <th className="px-6 py-4">Qwilr</th>
-                  <th className="px-6 py-4">PandaDoc</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#EFECE6]">
-                {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.feature}>
-                    <td className="px-6 py-4 font-medium text-[#141413]">
-                      {row.feature}
-                    </td>
-                    <td className="bg-[#ECFDF5]/60 px-6 py-4 font-semibold text-[#14532D]">
-                      {row.cosine}
-                    </td>
-                    <td className="px-6 py-4 text-[#57534E]">{row.qwilr}</td>
-                    <td className="px-6 py-4 text-[#57534E]">{row.pandadoc}</td>
+          <div className="mt-10 overflow-hidden rounded-[12px] border border-[#EFE9DE]/[0.08] bg-[#1C1A18]">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-[14px]">
+                <thead>
+                  <tr className="border-b border-[#EFE9DE]/[0.08] text-[12px] font-medium text-[#8A847A]">
+                    <th className="px-6 py-4 font-medium">Capability</th>
+                    <th className="border-t border-[#C9A66B] bg-[#262421] px-6 py-4 font-medium text-[#EFE9DE]">
+                      Cosine
+                    </th>
+                    <th className="px-6 py-4 font-medium">Qwilr</th>
+                    <th className="px-6 py-4 font-medium">PandaDoc</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-[#EFE9DE]/[0.06]">
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr key={row.feature}>
+                      <td className="px-6 py-4 text-[#EFE9DE]">
+                        {row.feature}
+                      </td>
+                      <td className="bg-[#262421] px-6 py-4 font-medium tabular-nums text-[#C9A66B]">
+                        {row.cosine}
+                      </td>
+                      <td className="px-6 py-4 tabular-nums text-[#AAA398]">
+                        {row.qwilr}
+                      </td>
+                      <td className="px-6 py-4 tabular-nums text-[#AAA398]">
+                        {row.pandadoc}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Open-Core Pricing */}
+      {/* 03 · Pricing & Self-Host */}
       <section
         id="pricing"
-        className="border-t border-[#E5E0D8] bg-white py-20"
+        className="border-t border-[#EFE9DE]/[0.08] py-20 sm:py-24"
       >
-        <div className="mx-auto max-w-5xl px-6">
-          <div className="text-center">
-            <p className="font-mono text-xs tracking-[0.16em] text-[#14532D] uppercase">
-              03 / OPEN-CORE PRICING
-            </p>
-            <h2 className="mt-3 font-editorial text-4xl font-normal tracking-tight text-[#141413]">
-              Self-host forever, or let us run your studio cloud.
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[12px] tracking-[0.01em] text-[#C9A66B]">
+                03
+              </span>
+              <span className="h-px w-8 bg-[#C9A66B]/50" />
+              <span className="text-[12px] tracking-[0.01em] text-[#8A847A]">
+                Pricing
+              </span>
+            </div>
+            <h2 className="mt-4 font-editorial text-[32px] leading-[1.12] font-normal tracking-[-0.02em] text-[#EFE9DE] sm:text-[40px]">
+              Self-host forever or run on managed studio cloud
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {/* Self-Hosted AGPL-3.0 */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[#DDD6CA] bg-[#FAF9F6] p-8">
+            <div className="flex flex-col justify-between rounded-[16px] border border-[#EFE9DE]/[0.08] bg-[#1C1A18] p-8">
               <div>
-                <span className="font-mono text-xs font-semibold tracking-wider text-[#57534E] uppercase">
-                  COMMUNITY · AGPL-3.0
-                </span>
+                <p className="text-[13px] font-medium text-[#8A847A]">
+                  Community · AGPL-3.0
+                </p>
                 <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-mono text-5xl font-bold tabular-nums text-[#141413]">
+                  <span className="font-mono text-[40px] leading-none font-medium tabular-nums text-[#EFE9DE]">
                     $0
                   </span>
-                  <span className="text-sm text-[#57534E]">
-                    / forever · unlimited seats
+                  <span className="text-[14px] text-[#8A847A]">
+                    forever, unlimited seats
                   </span>
                 </div>
-                <p className="mt-3 text-sm text-[#57534E]">
+                <p className="mt-4 text-[14px] leading-6 text-[#AAA398]">
                   Deploy on your own VPS, Railway, Fly.io, or Docker host with
                   SQLite or PostgreSQL.
                 </p>
 
-                <ul className="mt-6 space-y-3 text-sm text-[#141413]">
+                <ul className="mt-6 space-y-3 border-t border-[#EFE9DE]/[0.08] pt-6 text-[14px] text-[#EFE9DE]">
                   {[
-                    "Unlimited interactive web proposals & block editor",
-                    "Selectable add-ons, bounded quantities & tax/deposit math",
-                    "Drawn & typed e-signatures with SHA-256 receipts",
-                    "Stripe deposit checkout + HMAC webhook verification",
-                    "Live client view telemetry & printable receipts",
+                    "Unlimited interactive web proposals and block editor",
+                    "Selectable add-ons, bounded quantities, and integer-cent math",
+                    "Drawn and typed e-signatures with SHA-256 receipts",
+                    "Stripe deposit checkout and HMAC webhook verification",
+                    "Client view telemetry and printable audit receipts",
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#14532D]" />
+                    <li key={item} className="flex items-start gap-3">
+                      <Check
+                        className="mt-1 h-4 w-4 shrink-0 text-[#8A847A]"
+                        strokeWidth={1.5}
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -374,48 +374,51 @@ export default function HomePage() {
               <div className="mt-8">
                 <Link
                   href="/dashboard"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#141413] bg-white px-5 py-3 text-sm font-semibold text-[#141413] transition hover:bg-[#141413] hover:text-[#FAF9F6]"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-[#EFE9DE]/[0.12] bg-[#262421] px-5 text-[14px] font-medium text-[#EFE9DE] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#2F2C28] active:scale-[0.98]"
                 >
-                  Launch Local Studio
-                  <ArrowRight className="h-4 w-4" />
+                  Open local studio
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                 </Link>
               </div>
             </div>
 
             {/* Cloud Pro */}
-            <div className="flex flex-col justify-between rounded-2xl border-2 border-[#14532D] bg-[#113A28] p-8 text-[#FAF9F6] shadow-lg">
+            <div className="flex flex-col justify-between rounded-[16px] border border-[#C9A66B]/35 bg-[#1C1A18] p-8">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-[#A7CEB8] uppercase">
-                    COSINE CLOUD PRO · FLAT WORKSPACE
-                  </span>
-                  <span className="rounded-full bg-[#FAF9F6]/15 px-2.5 py-0.5 font-mono text-[10px] text-[#E6F2EC]">
-                    NO PER-SEAT TAX
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="text-[13px] font-medium text-[#C9A66B]">
+                    Cosine Cloud Pro
+                  </p>
+                  <span className="font-mono text-[12px] text-[#8A847A]">
+                    Flat workspace fee
                   </span>
                 </div>
                 <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-mono text-5xl font-bold tabular-nums">
+                  <span className="font-mono text-[40px] leading-none font-medium tabular-nums text-[#EFE9DE]">
                     $29
                   </span>
-                  <span className="text-sm text-[#C7DDD1]">
-                    / month · entire agency
+                  <span className="text-[14px] text-[#8A847A]">
+                    per month, entire agency
                   </span>
                 </div>
-                <p className="mt-3 text-sm text-[#C7DDD1]">
-                  Managed hosting + commercial `ee/` capabilities built for
-                  high-volume design &amp; engineering studios.
+                <p className="mt-4 text-[14px] leading-6 text-[#AAA398]">
+                  Managed hosting and commercial workspace controls for
+                  high-volume design and engineering studios.
                 </p>
 
-                <ul className="mt-6 space-y-3 text-sm text-[#FAF9F6]">
+                <ul className="mt-6 space-y-3 border-t border-[#EFE9DE]/[0.08] pt-6 text-[14px] text-[#EFE9DE]">
                   {[
-                    "Everything in Community, managed with automated backups",
-                    "Remove \"Built with Cosine\" client footer badge",
-                    "Custom proposal domains (proposals.yourstudio.com)",
-                    "CRM sync webhooks (HubSpot, Attio, Pipedrive)",
-                    "Branded Audit Certificate PDF exports & priority support",
+                    "Everything in Community with automated daily backups",
+                    "Remove the Built with Cosine footer from client links",
+                    "Custom proposal domains such as proposals.yourstudio.com",
+                    "CRM sync webhooks for HubSpot, Attio, and Pipedrive",
+                    "Branded audit certificate PDF exports and priority support",
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#86EFAC]" />
+                    <li key={item} className="flex items-start gap-3">
+                      <Check
+                        className="mt-1 h-4 w-4 shrink-0 text-[#C9A66B]"
+                        strokeWidth={1.5}
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -425,37 +428,65 @@ export default function HomePage() {
               <div className="mt-8">
                 <Link
                   href="/p/demo"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FAF9F6] px-5 py-3 text-sm font-semibold text-[#113A28] transition hover:bg-[#E6F2EC]"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-[#EFE9DE] px-5 text-[14px] font-medium text-[#161513] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E4DDD0] active:scale-[0.98]"
                 >
-                  Experience a Client Proposal
-                  <ArrowRight className="h-4 w-4" />
+                  Experience a client proposal
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                 </Link>
               </div>
             </div>
           </div>
+
+          {/* Dedicated Self-Host Strip (moved cleanly below the fold) */}
+          <div className="mt-8 flex flex-col justify-between gap-4 rounded-[12px] border border-[#EFE9DE]/[0.08] bg-[#12110F] p-6 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <Terminal
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#8A847A]"
+                strokeWidth={1.5}
+              />
+              <div>
+                <p className="text-[14px] font-medium text-[#EFE9DE]">
+                  Self-host with Docker in one command
+                </p>
+                <p className="mt-1 text-[13px] text-[#8A847A]">
+                  Boots with embedded WAL SQLite or optional PostgreSQL on port
+                  3105
+                </p>
+              </div>
+            </div>
+            <pre className="overflow-x-auto rounded-[8px] border border-[#EFE9DE]/[0.08] bg-[#1C1A18] px-4 py-3 font-mono text-[13px] text-[#EFE9DE]">
+              <code>docker compose up -d</code>
+            </pre>
+          </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[#E5E0D8] bg-[#FAF9F6] py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-[#57534E] sm:flex-row">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-[#141413]">Cosine</span>
-            <span>·</span>
-            <span>Open-Source Proposal &amp; Deposit Engine (AGPL-3.0)</span>
+      {/* Quiet Footer */}
+      <footer className="border-t border-[#EFE9DE]/[0.08] py-12">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 text-[13px] text-[#8A847A] sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3">
+            <span className="font-medium text-[#EFE9DE]">Cosine</span>
+            <span className="text-[#EFE9DE]/20">/</span>
+            <span>Open-source proposals, e-signatures, and deposits</span>
           </div>
-          <div className="flex items-center gap-5">
-            <Link href="/p/demo" className="hover:text-[#141413]">
-              Demo Proposal
+          <div className="flex items-center gap-6">
+            <Link
+              href="/p/demo"
+              className="transition-colors duration-150 hover:text-[#EFE9DE]"
+            >
+              Demo proposal
             </Link>
             <Link
               href="/p/solstice-commerce-replatform/receipt"
-              className="hover:text-[#141413]"
+              className="transition-colors duration-150 hover:text-[#EFE9DE]"
             >
-              Sample Signed Receipt
+              Signed receipt
             </Link>
-            <Link href="/dashboard" className="hover:text-[#141413]">
-              Agency Dashboard
+            <Link
+              href="/dashboard"
+              className="transition-colors duration-150 hover:text-[#EFE9DE]"
+            >
+              Agency studio
             </Link>
           </div>
         </div>

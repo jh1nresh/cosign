@@ -28,96 +28,106 @@ export function ReceiptView({
   const [showCanonical, setShowCanonical] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] py-10 text-[#141413]">
-      <div className="mx-auto max-w-3xl px-6">
+    <div className="min-h-screen bg-[#161513] py-10 text-[#EFE9DE]">
+      <div className="mx-auto max-w-[820px] px-6">
         {/* Top Action Bar */}
-        <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4">
           <Link
             href={`/p/${proposal.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534E] hover:text-[#141413]"
+            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#AAA398] transition-colors duration-150 hover:text-[#EFE9DE]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Proposal
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+            Back to proposal
           </Link>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <Link
               href="/dashboard"
-              className="rounded-lg border border-[#D6CFC4] bg-white px-3.5 py-2 text-xs font-semibold text-[#141413] hover:border-[#141413]"
+              className="inline-flex h-9 items-center rounded-[8px] border border-[#EFE9DE]/[0.12] bg-[#262421] px-4 text-[13px] font-medium text-[#EFE9DE] transition-colors duration-150 hover:bg-[#2F2C28]"
             >
-              Agency Studio
+              Agency studio
             </Link>
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-xs font-semibold text-[#FAF9F6] hover:bg-[#0F3F22]"
+              className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#EFE9DE] px-4 text-[13px] font-medium text-[#161513] transition-colors duration-150 hover:bg-[#E4DDD0] active:scale-[0.98]"
             >
-              <Printer className="h-3.5 w-3.5" />
-              Print / Save PDF
+              <Printer className="h-4 w-4" strokeWidth={1.5} />
+              Print or save PDF
             </button>
           </div>
         </div>
 
-        {/* Certificate Sheet */}
-        <article className="print-flat overflow-hidden rounded-2xl border border-[#DDD6CA] bg-white shadow-sm">
+        {/* Tactile Paper Acceptance Certificate */}
+        <article className="print-flat overflow-hidden rounded-[16px] border border-[#EFE9DE]/[0.12] bg-[#FDFBF7] text-[#1F1B16] shadow-[0_28px_72px_rgba(0,0,0,0.48)]">
           {/* Header Banner */}
-          <div className="border-b border-[#E5E0D8] bg-[#141413] px-8 py-7 text-[#FAF9F6]">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="font-mono text-[11px] tracking-[0.18em] text-[#A7CEB8] uppercase">
-                COSINE ACCEPTANCE CERTIFICATE · {receipt.id}
+          <div className="border-b border-[#1F1B16]/[0.08] bg-[#F7F4EE] px-8 py-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <span className="font-mono text-[12px] tracking-[0.01em] text-[#7B7266]">
+                Cosine acceptance certificate · {receipt.id}
               </span>
               {integrityValid ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#14532D] px-3 py-1 font-mono text-[11px] text-[#86EFAC]">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  SHA-256 VERIFIED
+                <span className="inline-flex items-center gap-2 font-mono text-[12px] font-medium text-[#15803D]">
+                  <ShieldCheck className="h-4 w-4" strokeWidth={1.5} />
+                  SHA-256 verified
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-red-900 px-3 py-1 font-mono text-[11px] text-red-200">
-                  <ShieldAlert className="h-3.5 w-3.5" />
-                  HASH MISMATCH
+                <span className="inline-flex items-center gap-2 font-mono text-[12px] font-medium text-[#DC2626]">
+                  <ShieldAlert className="h-4 w-4" strokeWidth={1.5} />
+                  Hash mismatch
                 </span>
               )}
             </div>
-            <h1 className="mt-4 font-editorial text-3xl font-normal tracking-tight">
+            <h1 className="mt-4 font-editorial text-[32px] leading-[1.15] font-normal tracking-[-0.02em] text-[#1F1B16]">
               {receipt.proposalTitle}
             </h1>
-            <p className="mt-1 text-sm text-[#B8B4AC]">
+            <p className="mt-2 text-[14px] text-[#5E554A]">
               Between {proposal.agencyName} and {receipt.signerCompany}
             </p>
+            <div className="mt-6 h-px w-full bg-[#C9A66B]/60" />
           </div>
 
           <div className="space-y-8 p-8">
             {/* Parties & Audit Metadata */}
-            <div className="grid gap-6 border-b border-[#EFECE6] pb-6 sm:grid-cols-2">
+            <div className="grid gap-6 border-b border-[#1F1B16]/[0.08] pb-6 sm:grid-cols-2">
               <div>
-                <p className="font-mono text-[10px] tracking-wider text-[#78716C] uppercase">
-                  Executed By (Client)
+                <p className="text-[12px] text-[#7B7266]">
+                  Executed by client
                 </p>
-                <p className="mt-1.5 text-sm font-semibold">{receipt.signerName}</p>
+                <p className="mt-2 text-[14px] font-medium text-[#1F1B16]">
+                  {receipt.signerName}
+                </p>
                 {receipt.signerTitle && (
-                  <p className="text-xs text-[#57534E]">{receipt.signerTitle}</p>
+                  <p className="text-[13px] text-[#5E554A]">
+                    {receipt.signerTitle}
+                  </p>
                 )}
-                <p className="text-xs text-[#57534E]">{receipt.signerCompany}</p>
-                <p className="font-mono text-xs text-[#57534E]">
+                <p className="text-[13px] text-[#5E554A]">
+                  {receipt.signerCompany}
+                </p>
+                <p className="mt-1 font-mono text-[12px] text-[#7B7266]">
                   {receipt.signerEmail}
                 </p>
               </div>
+
               <div>
-                <p className="font-mono text-[10px] tracking-wider text-[#78716C] uppercase">
-                  Audit Trail
-                </p>
-                <dl className="mt-1.5 space-y-1 text-xs">
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-[#57534E]">Accepted (UTC):</dt>
-                    <dd className="font-mono text-[#141413]">{receipt.acceptedAt}</dd>
+                <p className="text-[12px] text-[#7B7266]">Audit trail</p>
+                <dl className="mt-2 space-y-2 text-[13px]">
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-[#5E554A]">Accepted UTC</dt>
+                    <dd className="font-mono tabular-nums text-[#1F1B16]">
+                      {receipt.acceptedAt}
+                    </dd>
                   </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-[#57534E]">IP Address:</dt>
-                    <dd className="font-mono text-[#141413]">{receipt.ipAddress}</dd>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-[#5E554A]">IP address</dt>
+                    <dd className="font-mono tabular-nums text-[#1F1B16]">
+                      {receipt.ipAddress}
+                    </dd>
                   </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-[#57534E]">Deposit Status:</dt>
-                    <dd className="font-mono font-semibold text-[#14532D]">
-                      {receipt.paidAt ? "PAID" : "AWAITING PAYMENT"}
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-[#5E554A]">Deposit status</dt>
+                    <dd className="font-medium text-[#15803D]">
+                      {receipt.paidAt ? "Paid" : "Awaiting payment"}
                     </dd>
                   </div>
                 </dl>
@@ -126,34 +136,38 @@ export function ReceiptView({
 
             {/* Locked Line Items */}
             <div>
-              <p className="font-mono text-[10px] tracking-wider text-[#78716C] uppercase">
-                Locked Scope &amp; Integer-Cent Pricing
+              <p className="text-[12px] text-[#7B7266]">
+                Locked scope and integer-cent pricing
               </p>
-              <table className="mt-3 w-full text-left text-sm">
+              <table className="mt-3 w-full text-left text-[14px]">
                 <thead>
-                  <tr className="border-b border-[#E5E0D8] font-mono text-[11px] text-[#57534E] uppercase">
-                    <th className="py-2">Item</th>
-                    <th className="py-2 text-right">Qty</th>
-                    <th className="py-2 text-right">Unit</th>
-                    <th className="py-2 text-right">Total</th>
+                  <tr className="border-b border-[#1F1B16]/[0.10] text-[12px] font-medium text-[#7B7266]">
+                    <th className="py-3 font-medium">Item</th>
+                    <th className="py-3 text-right font-medium">Qty</th>
+                    <th className="py-3 text-right font-medium">Unit</th>
+                    <th className="py-3 text-right font-medium">Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F2EFE9]">
+                <tbody className="divide-y divide-[#1F1B16]/[0.06]">
                   {receipt.selectedItems.map((item) => (
                     <tr key={item.id}>
                       <td className="py-3 pr-4">
-                        <p className="font-medium text-[#141413]">{item.name}</p>
-                        <p className="text-xs text-[#78716C]">
-                          {item.billingCycle === "monthly" ? "Monthly recurring" : "One-time"}
+                        <p className="font-medium text-[#1F1B16]">
+                          {item.name}
+                        </p>
+                        <p className="text-[12px] text-[#7B7266]">
+                          {item.billingCycle === "monthly"
+                            ? "Monthly recurring"
+                            : "One-time"}
                         </p>
                       </td>
-                      <td className="py-3 text-right font-mono tabular-nums">
+                      <td className="py-3 text-right font-mono tabular-nums text-[#5E554A]">
                         {item.quantity}
                       </td>
-                      <td className="py-3 text-right font-mono tabular-nums text-[#57534E]">
+                      <td className="py-3 text-right font-mono tabular-nums text-[#5E554A]">
                         {formatCentsExact(item.unitPriceCents, receipt.currency)}
                       </td>
-                      <td className="py-3 text-right font-mono font-semibold tabular-nums">
+                      <td className="py-3 text-right font-mono font-medium tabular-nums text-[#1F1B16]">
                         {formatCentsExact(item.lineTotalCents, receipt.currency)}
                       </td>
                     </tr>
@@ -161,30 +175,30 @@ export function ReceiptView({
                 </tbody>
               </table>
 
-              <div className="mt-4 ml-auto max-w-xs space-y-1.5 border-t border-[#E5E0D8] pt-4 text-sm">
-                <div className="flex justify-between text-[#57534E]">
+              <div className="mt-4 ml-auto max-w-xs space-y-2 border-t border-[#1F1B16]/[0.10] pt-4 text-[14px]">
+                <div className="flex justify-between text-[#5E554A]">
                   <span>Subtotal</span>
-                  <span className="font-mono tabular-nums text-[#141413]">
+                  <span className="font-mono tabular-nums text-[#1F1B16]">
                     {formatCentsExact(receipt.subtotalCents, receipt.currency)}
                   </span>
                 </div>
                 {receipt.taxBps > 0 && (
-                  <div className="flex justify-between text-[#57534E]">
+                  <div className="flex justify-between text-[#5E554A]">
                     <span>Tax ({formatTaxBps(receipt.taxBps)})</span>
-                    <span className="font-mono tabular-nums text-[#141413]">
+                    <span className="font-mono tabular-nums text-[#1F1B16]">
                       {formatCentsExact(receipt.taxCents, receipt.currency)}
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between pt-1 text-base font-bold">
-                  <span>Total Agreed</span>
+                <div className="flex justify-between pt-1 text-[15px] font-medium text-[#1F1B16]">
+                  <span>Total agreed</span>
                   <span className="font-mono tabular-nums">
                     {formatCentsExact(receipt.totalCents, receipt.currency)}
                   </span>
                 </div>
-                <div className="flex justify-between text-xs text-[#14532D]">
+                <div className="flex justify-between text-[13px] text-[#8C6A2E]">
                   <span>Deposit ({receipt.depositPercent}%)</span>
-                  <span className="font-mono font-semibold tabular-nums">
+                  <span className="font-mono font-medium tabular-nums">
                     {formatCentsExact(receipt.depositCents, receipt.currency)}
                   </span>
                 </div>
@@ -193,31 +207,36 @@ export function ReceiptView({
 
             {/* Deposit Payment Verification */}
             {receipt.paidAt && (
-              <div className="flex items-center gap-3 rounded-xl border border-[#BBF7D0] bg-[#ECFDF5] px-5 py-4">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#14532D]" />
-                <div className="text-xs">
-                  <p className="font-semibold text-[#14532D]">
-                    Deposit Cleared:{" "}
-                    {formatCentsExact(
-                      receipt.paidAmountCents ?? receipt.depositCents,
-                      receipt.currency
-                    )}
+              <div className="flex items-start gap-3 rounded-[8px] border border-[#16A34A]/25 bg-[#F7F4EE] px-5 py-4">
+                <CheckCircle2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]"
+                  strokeWidth={1.5}
+                />
+                <div className="text-[13px]">
+                  <p className="font-medium text-[#1F1B16]">
+                    Deposit cleared:{" "}
+                    <span className="font-mono tabular-nums text-[#15803D]">
+                      {formatCentsExact(
+                        receipt.paidAmountCents ?? receipt.depositCents,
+                        receipt.currency
+                      )}
+                    </span>
                   </p>
-                  <p className="mt-0.5 font-mono text-[#166534]">
-                    Paid at {receipt.paidAt} · Provider: {receipt.paymentProvider} ·
-                    Ref: {receipt.paymentReference}
+                  <p className="mt-1 font-mono text-[12px] text-[#7B7266]">
+                    Paid {receipt.paidAt} · {receipt.paymentProvider} · Ref{" "}
+                    {receipt.paymentReference}
                   </p>
                 </div>
               </div>
             )}
 
-            {/* Rendered Signature */}
-            <div className="grid gap-6 border-t border-[#EFECE6] pt-6 sm:grid-cols-2">
+            {/* Rendered Signature & SHA-256 Digest */}
+            <div className="grid gap-6 border-t border-[#1F1B16]/[0.08] pt-6 sm:grid-cols-2">
               <div>
-                <p className="font-mono text-[10px] tracking-wider text-[#78716C] uppercase">
-                  Electronic Signature
+                <p className="text-[12px] text-[#7B7266]">
+                  Electronic signature
                 </p>
-                <div className="mt-3 flex min-h-20 items-center rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] px-4 py-3">
+                <div className="mt-3 flex min-h-20 items-center rounded-[8px] border border-[#1F1B16]/[0.08] bg-[#F7F4EE] px-4 py-3">
                   {receipt.signatureType === "drawn" ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -226,7 +245,7 @@ export function ReceiptView({
                       className="max-h-16 object-contain"
                     />
                   ) : (
-                    <span className="font-editorial text-3xl italic text-[#141413]">
+                    <span className="font-editorial text-[28px] font-normal tracking-[-0.01em] text-[#1F1B16]">
                       {receipt.signatureData}
                     </span>
                   )}
@@ -234,37 +253,41 @@ export function ReceiptView({
               </div>
 
               <div>
-                <p className="font-mono text-[10px] tracking-wider text-[#78716C] uppercase">
-                  Cryptographic Digest (SHA-256)
+                <p className="text-[12px] text-[#7B7266]">
+                  Cryptographic digest (SHA-256)
                 </p>
-                <p className="mt-3 break-all rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] p-3 font-mono text-[11px] leading-relaxed text-[#14532D]">
+                <p className="mt-3 break-all rounded-[8px] border border-[#1F1B16]/[0.08] bg-[#F7F4EE] p-3 font-mono text-[12px] leading-relaxed text-[#1F1B16]">
                   {receipt.receiptHash}
                 </p>
-                <p className="mt-1.5 font-mono text-[10px] text-[#78716C]">
-                  Signature SHA-256: {receipt.signatureSha256.slice(0, 24)}…
+                <p className="mt-2 font-mono text-[12px] text-[#7B7266]">
+                  Signature hash {receipt.signatureSha256.slice(0, 24)}…
                 </p>
               </div>
             </div>
 
             {/* Expandable Canonical Audit Payload */}
-            <div className="no-print border-t border-[#EFECE6] pt-4">
+            <div className="no-print border-t border-[#1F1B16]/[0.08] pt-4">
               <button
                 type="button"
                 onClick={() => setShowCanonical((v) => !v)}
-                className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#57534E] hover:text-[#141413]"
+                className="inline-flex items-center gap-2 font-mono text-[12px] text-[#5E554A] transition-colors duration-150 hover:text-[#1F1B16]"
               >
                 {showCanonical ? (
-                  <ChevronUp className="h-3.5 w-3.5" />
+                  <ChevronUp className="h-4 w-4" strokeWidth={1.5} />
                 ) : (
-                  <ChevronDown className="h-3.5 w-3.5" />
+                  <ChevronDown className="h-4 w-4" strokeWidth={1.5} />
                 )}
                 {showCanonical
                   ? "Hide canonical signed JSON payload"
                   : "Inspect canonical signed JSON payload"}
               </button>
               {showCanonical && (
-                <pre className="mt-3 max-h-64 overflow-auto rounded-lg border border-[#E5E0D8] bg-[#141413] p-4 font-mono text-[11px] text-[#E7E5E4]">
-                  {JSON.stringify(JSON.parse(receipt.canonicalPayload), null, 2)}
+                <pre className="mt-3 max-h-64 overflow-auto rounded-[8px] border border-[#1F1B16]/[0.10] bg-[#161513] p-4 font-mono text-[12px] text-[#EFE9DE]">
+                  {JSON.stringify(
+                    JSON.parse(receipt.canonicalPayload),
+                    null,
+                    2
+                  )}
                 </pre>
               )}
             </div>

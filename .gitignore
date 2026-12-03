@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules/
+/.pnp
+.pnp.js
+
+# Next.js build & caches
+/.next/
+/out/
+/build/
+/dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Runtime SQLite data & local uploads (root-anchored so src/ dirs are never ignored)
+/data/
+/uploads/
+*.db
+*.db-wal
+*.db-shm
+
+# Environment variables
+.env*
+!.env.example
+
+# Logs & OS artifacts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.pem
+/coverage/

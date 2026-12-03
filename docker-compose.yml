@@ -1,0 +1,38 @@
+services:
+  cosign:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3105:3105"
+    environment:
+      - NODE_ENV=production
+      - PORT=3105
+      - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-http://localhost:3105}
+      - COSIGN_DB_PATH=/app/data/cosign.db
+      - COSIGN_ADMIN_TOKEN=${COSIGN_ADMIN_TOKEN:-}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
+      - COSIGN_LICENSE_KEY=${COSIGN_LICENSE_KEY:-}
+    volumes:
+      - cosign_data:/app/data
+    restart: unless-stopped
+
+  # Optional PostgreSQL profile: `docker compose --profile postgres up -d`
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cosign}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cosign}
+      POSTGRES_DB: ${POSTGRES_DB:-cosign}
+    ports:
+      - "5432:5432"
+    volumes:
+      - cosign_pgdata:/var/lib/postgresql/data
+      - ./db/schema.postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    restart: unless-stopped
+
+volumes:
+  cosign_data:
+  cosign_pgdata:

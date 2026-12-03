@@ -1,0 +1,41 @@
+{
+  "name": "cosign",
+  "version": "0.1.0",
+  "description": "Cosine — open-source Qwilr & PandaDoc alternative for interactive web proposals, e-signatures, and Stripe deposits",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3105",
+    "build": "next build",
+    "start": "next start -p 3105",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "proposals",
+    "qwilr",
+    "pandadoc",
+    "e-signature",
+    "stripe",
+    "open-source"
+  ],
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "lucide-react": "^1.87.0",
+    "next": "^15.5.12",
+    "react": "^19.1.4",
+    "react-dom": "^19.1.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

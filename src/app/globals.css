@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: "Iowan Old Style", "New York", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --paper: #faf9f6;
+  --surface: #ffffff;
+  --stone: #f2efe9;
+  --ink: #141413;
+  --muted: #57534e;
+  --border: #e5e0d8;
+  --veridian: #14532d;
+  --brass: #b45309;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp architectural print styles for /p/[slug]/receipt PDF export */
+@media print {
+  @page {
+    margin: 0.6in;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-flat {
+    box-shadow: none !important;
+    border-color: #d4d4d4 !important;
+  }
+}

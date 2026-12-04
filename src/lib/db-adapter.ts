@@ -1,5 +1,5 @@
 /**
- * Database adapter abstraction for Cosine.
+ * Database adapter abstraction for Cosign.
  *
  * - Default (zero-config): Embedded SQLite via better-sqlite3 (WAL mode) at COSIGN_DB_PATH.
  * - Production Postgres readiness: When DATABASE_URL is configured, schema parity is maintained

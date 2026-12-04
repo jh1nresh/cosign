@@ -1,4 +1,4 @@
--- Cosine (cosign) — Production PostgreSQL Schema
+-- Cosign — Production PostgreSQL Schema
 -- Mirrors the embedded SQLite schema in src/lib/db.ts for 1-minute self-hosted Postgres deployment.
 
 CREATE TABLE IF NOT EXISTS proposals (

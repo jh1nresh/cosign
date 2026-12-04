@@ -13,37 +13,37 @@ import { LandingMiniProposal } from "@/components/LandingMiniProposal";
 const COMPARISON_ROWS = [
   {
     feature: "Interactive web proposals and selectable add-ons",
-    cosine: "Included",
+    cosign: "Included",
     qwilr: "$35–$59 / seat / mo",
     pandadoc: "$49 / seat / mo",
   },
   {
     feature: "Integer-cent server pricing verification",
-    cosine: "Built in",
+    cosign: "Built in",
     qwilr: "Client-side only",
     pandadoc: "Basic tables",
   },
   {
     feature: "E-signature with canonical SHA-256 receipt lock",
-    cosine: "Included",
+    cosign: "Included",
     qwilr: "Included",
     pandadoc: "Included",
   },
   {
     feature: "Stripe deposit checkout on acceptance",
-    cosine: "0% platform fee",
+    cosign: "0% platform fee",
     qwilr: "Business tier ($59/seat)",
     pandadoc: "Business tier ($49/seat)",
   },
   {
     feature: "Self-host with Docker, SQLite, or PostgreSQL",
-    cosine: "AGPL-3.0 open source",
+    cosign: "AGPL-3.0 open source",
     qwilr: "Closed SaaS",
     pandadoc: "Closed SaaS",
   },
   {
     feature: "5-person studio annual cost",
-    cosine: "$0 self-hosted · $348 Cloud Pro",
+    cosign: "$0 self-hosted · $348 Cloud Pro",
     qwilr: "$2,100–$3,540 / yr",
     pandadoc: "$2,940 / yr",
   },
@@ -86,7 +86,7 @@ export default function HomePage() {
               C
             </span>
             <span className="text-[16px] leading-none font-medium tracking-[-0.01em] text-[#EFE9DE]">
-              Cosine
+              Cosign
             </span>
           </Link>
 
@@ -268,7 +268,7 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="max-w-md text-[14px] leading-6 text-[#AAA398]">
-              Per-seat proposal pricing penalizes growing teams. Cosine charges
+              Per-seat proposal pricing penalizes growing teams. Cosign charges
               zero per-seat tax when self-hosted and one flat workspace rate on
               Cloud Pro.
             </p>
@@ -281,7 +281,7 @@ export default function HomePage() {
                   <tr className="border-b border-[#EFE9DE]/[0.08] text-[12px] font-medium text-[#8A847A]">
                     <th className="px-6 py-4 font-medium">Capability</th>
                     <th className="border-t border-[#C9A66B] bg-[#262421] px-6 py-4 font-medium text-[#EFE9DE]">
-                      Cosine
+                      Cosign
                     </th>
                     <th className="px-6 py-4 font-medium">Qwilr</th>
                     <th className="px-6 py-4 font-medium">PandaDoc</th>
@@ -294,7 +294,7 @@ export default function HomePage() {
                         {row.feature}
                       </td>
                       <td className="bg-[#262421] px-6 py-4 font-medium tabular-nums text-[#C9A66B]">
-                        {row.cosine}
+                        {row.cosign}
                       </td>
                       <td className="px-6 py-4 tabular-nums text-[#AAA398]">
                         {row.qwilr}
@@ -387,7 +387,7 @@ export default function HomePage() {
               <div>
                 <div className="flex items-baseline justify-between gap-4">
                   <p className="text-[13px] font-medium text-[#C9A66B]">
-                    Cosine Cloud Pro
+                    Cosign Cloud Pro
                   </p>
                   <span className="font-mono text-[12px] text-[#8A847A]">
                     Flat workspace fee
@@ -409,7 +409,7 @@ export default function HomePage() {
                 <ul className="mt-6 space-y-3 border-t border-[#EFE9DE]/[0.08] pt-6 text-[14px] text-[#EFE9DE]">
                   {[
                     "Everything in Community with automated daily backups",
-                    "Remove the Built with Cosine footer from client links",
+                    "Remove the Built with Cosign footer from client links",
                     "Custom proposal domains such as proposals.yourstudio.com",
                     "CRM sync webhooks for HubSpot, Attio, and Pipedrive",
                     "Branded audit certificate PDF exports and priority support",
@@ -465,7 +465,7 @@ export default function HomePage() {
       <footer className="border-t border-[#EFE9DE]/[0.08] py-12">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 text-[13px] text-[#8A847A] sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <span className="font-medium text-[#EFE9DE]">Cosine</span>
+            <span className="font-medium text-[#EFE9DE]">Cosign</span>
             <span className="text-[#EFE9DE]/20">/</span>
             <span>Open-source proposals, e-signatures, and deposits</span>
           </div>

@@ -30,7 +30,7 @@ describe("End-to-end API lifecycle, auth boundaries, immutability & Stripe webho
     process.env.COSIGN_DB_PATH = path.join(tmpDir, "test.db");
     process.env.COSIGN_SKIP_SEED = "1";
     process.env.COSIGN_ADMIN_TOKEN = "super-secret-studio-token-2026";
-    process.env.STRIPE_WEBHOOK_SECRET = "whsec_test_cosine_secret_12345";
+    process.env.STRIPE_WEBHOOK_SECRET = "whsec_test_cosign_secret_12345";
     delete process.env.STRIPE_SECRET_KEY; // test simulator + webhook paths cleanly
     resetDbConnectionForTests();
   });

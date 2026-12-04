@@ -1,7 +1,7 @@
 {
   "name": "cosign",
   "version": "0.1.0",
-  "description": "Cosine — open-source Qwilr & PandaDoc alternative for interactive web proposals, e-signatures, and Stripe deposits",
+  "description": "Cosign — open-source Qwilr & PandaDoc alternative for interactive web proposals, e-signatures, and Stripe deposits",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3105",

@@ -309,7 +309,7 @@ export function EditorClient({ proposalId }: EditorClientProps) {
                 C
               </span>
               <span className="text-[16px] leading-none font-medium tracking-[-0.01em] text-[#EDEDED]">
-                Cosine
+                Cosign
               </span>
             </Link>
             <span className="font-mono text-[12px] text-[#85858B]">Editor</span>

@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cosine — Interactive Web Proposals, E-Signatures & Stripe Deposits",
+  title: "Cosign — Interactive Web Proposals, E-Signatures & Stripe Deposits",
   description:
     "Interactive web proposals with selectable scope, tamper-evident SHA-256 e-signatures, and Stripe deposits for design studios and agencies.",
 };

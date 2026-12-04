@@ -1,26 +1,26 @@
-# Cosine (`cosign`)
+# Cosign
 
 **The open-source Qwilr & PandaDoc alternative for agencies, design studios, and consultants.**  
 Ship architectural web proposals with client-selectable scope add-ons, tamper-evident SHA-256 e-signatures, and instant Stripe deposit checkout—self-hosted in 60 seconds with zero per-seat tax.
 
-![Cosine landing page and interactive proposal preview](./docs/cosign-landing-unslop.png)
+![Cosign landing page and interactive proposal preview](./docs/cosign-landing-unslop.png)
 
-![Cosine client proposal monograph](./docs/cosign-proposal-unslop.png)
+![Cosign client proposal monograph](./docs/cosign-proposal-unslop.png)
 
 ---
 
-## Why Cosine?
+## Why Cosign?
 
 Qwilr ($35–$59/user/mo), PandaDoc ($49/user/mo), and Proposify ($49/user/mo) charge aggressive per-seat SaaS taxes just to send a proposal, let a client check an add-on box, sign, and pay a 50% deposit.
 
-| Capability | Cosine (Self-Hosted) | Cosine Cloud Pro | Qwilr | PandaDoc | Proposify |
+| Capability | Cosign (Self-Hosted) | Cosign Cloud Pro | Qwilr | PandaDoc | Proposify |
 | --- | --- | --- | --- | --- | --- |
 | **Pricing** | **$0 forever** (AGPL-3.0) | **$29/mo flat** (whole team) | $35–$59/seat/mo | $49/seat/mo | $49/seat/mo |
 | **5-person agency / year** | **$0** | **$348/yr** | $2,100–$3,540/yr | $2,940/yr | $2,940/yr |
 | **Interactive Web Proposals** | Included | Included | Included | Limited | Limited |
 | **Selectable Add-ons & Bounded Quantities** | Integer-cent server math | Integer-cent server math | Yes | Yes | Partial |
 | **E-Signature + SHA-256 Receipt Lock** | Included (immutable) | Included (immutable) | Included | Included | Included |
-| **Instant Stripe Deposit Checkout** | 0% Cosine fee + Simulator | 0% Cosine fee | Business tier | Business tier | Business tier |
+| **Instant Stripe Deposit Checkout** | 0% Cosign fee + Simulator | 0% Cosign fee | Business tier | Business tier | Business tier |
 | **Self-Host (Docker / SQLite / Postgres)** | Yes | Managed | No | No | No |
 
 ---
@@ -66,7 +66,7 @@ docker compose --profile postgres up -d
 
 2. **Tamper-Evident E-Signature & Immutability (`src/lib/crypto.ts`)**
    - Supports HTML5 `<canvas>` drawn PNG signatures (strictly validated PNG data URI + size cap) and styled typed signatures.
-   - Seals a canonical lexicographically-sorted JSON payload (`cosine.acceptance.v1`) into a deterministic **SHA-256 receipt hash** alongside signer identity, IP, User-Agent, and UTC timestamp.
+   - Seals a canonical lexicographically-sorted JSON payload (`cosign.acceptance.v1`) into a deterministic **SHA-256 receipt hash** alongside signer identity, IP, User-Agent, and UTC timestamp.
    - Once `signed` or `paid`, any mutation (`PATCH`), deletion (`DELETE`), or re-signing attempt is rejected with `409 Conflict`.
 
 3. **Stripe Deposit Checkout + Idempotent Webhooks (`src/lib/stripe.ts`)**
@@ -90,19 +90,19 @@ docker compose --profile postgres up -d
 | `COSIGN_ADMIN_TOKEN` | *(empty)* | Protects Studio UI & `/api/admin/*` (leave empty for local demo mode) |
 | `STRIPE_SECRET_KEY` | *(empty)* | Stripe secret key (`sk_test_...` / `sk_live_...`); simulator runs if unset |
 | `STRIPE_WEBHOOK_SECRET` | *(empty)* | Stripe webhook signing secret (`whsec_...`) for `/api/webhooks/stripe` |
-| `COSIGN_LICENSE_KEY` | *(empty)* | Optional Cosine Cloud Pro / Enterprise license key (`ee/`) |
+| `COSIGN_LICENSE_KEY` | *(empty)* | Optional Cosign Cloud Pro / Enterprise license key (`ee/`) |
 
 ---
 
 ## Open-Core Commercial Model (`ee/`)
 
-Core Cosine is licensed under **AGPL-3.0** ([`LICENSE`](./LICENSE)). Commercial Cloud Pro & Enterprise extensions live cleanly behind [`ee/`](./ee/README.md):
+Core Cosign is licensed under **AGPL-3.0** ([`LICENSE`](./LICENSE)). Commercial Cloud Pro & Enterprise extensions live cleanly behind [`ee/`](./ee/README.md):
 
 | Feature | Community (AGPL-3.0) | Cloud Pro ($29/mo flat) | Enterprise |
 | --- | :---: | :---: | :---: |
 | Unlimited proposals, seats, add-ons & e-sign | Yes | Yes | Yes |
 | Stripe deposit checkout & SHA-256 receipts | Yes | Yes | Yes |
-| Remove `Built with Cosine` client footer badge | — | Yes | Yes |
+| Remove `Built with Cosign` client footer badge | — | Yes | Yes |
 | Custom proposal domains (`proposals.agency.com`) | — | Yes | Yes |
 | CRM sync webhooks (HubSpot, Attio, Pipedrive) | — | Yes | Yes |
 | Tamper-evident Audit Certificate PDF export | — | Yes | Yes |

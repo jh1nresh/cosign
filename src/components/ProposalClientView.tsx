@@ -298,7 +298,7 @@ export function ProposalClientView({
             <Link
               href="/"
               className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-[#EFE9DE]/20 bg-[#1C1A18] font-editorial text-[16px] leading-none font-normal text-[#EFE9DE]"
-              title="Cosine Home"
+              title="Cosign Home"
             >
               C
             </Link>
@@ -1106,7 +1106,7 @@ export function ProposalClientView({
               <span className="flex h-5 w-5 items-center justify-center rounded-[4px] border border-[#EFE9DE]/15 bg-[#1C1A18] font-editorial text-[12px] text-[#EFE9DE]">
                 C
               </span>
-              <span>Built with Cosine</span>
+              <span>Built with Cosign</span>
             </Link>
           </footer>
         )}

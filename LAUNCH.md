@@ -1,4 +1,4 @@
-# Cosine Launch Playbook (`LAUNCH.md`)
+# Cosign Launch Playbook (`LAUNCH.md`)
 
 Ready-to-publish launch copy for X (Twitter), Hacker News (Show HN), and Reddit (`r/selfhosted`).
 
@@ -9,7 +9,7 @@ Ready-to-publish launch copy for X (Twitter), Hacker News (Show HN), and Reddit 
 **Tweet 1 (Hook)**
 Stop paying $49–$59/seat/mo for Qwilr & PandaDoc just to send interactive proposals.
 
-We built **Cosine** — an open-source (AGPL-3.0) web proposal, e-signature, and Stripe deposit engine you can self-host in 60 seconds.
+We built **Cosign** — an open-source (AGPL-3.0) web proposal, e-signature, and Stripe deposit engine you can self-host in 60 seconds.
 
 Try the interactive pricing + signature pad live ↓
 https://github.com/jh1nresh/cosign
@@ -20,8 +20,8 @@ Every agency hits the same wall:
 - Qwilr ($59/seat) & PandaDoc ($49/seat) cost a 5-person studio ~$3,000/yr
 - Closing a deal still means bouncing clients across 3 tools: proposal → DocuSign → Stripe invoice
 
-**Tweet 3 (How Cosine Solves It)**
-In Cosine, one clean link closes the deal end-to-end:
+**Tweet 3 (How Cosign Solves It)**
+In Cosign, one clean link closes the deal end-to-end:
 1. Editorial web proposal blocks (Executive Summary, Deliverables, Timeline, Terms)
 2. Client toggles optional add-ons & adjusts bounded quantities live
 3. Draws or types their signature on an HTML5 canvas
@@ -51,19 +51,19 @@ Star & try it here: https://github.com/jh1nresh/cosign
 ## 2. Show HN Post
 
 **Title:**
-Show HN: Cosine – Open-source Qwilr/PandaDoc alternative with interactive pricing, e-sign, and Stripe deposits
+Show HN: Cosign – Open-source Qwilr/PandaDoc alternative with interactive pricing, e-sign, and Stripe deposits
 
 **Body:**
 Hi HN,
 
-I built Cosine (`cosign`), an open-source (AGPL-3.0) interactive web proposal tool for agencies, design studios, and independent consultants.
+I built Cosign, an open-source (AGPL-3.0) interactive web proposal tool for agencies, design studios, and independent consultants.
 
 If you run a small studio, tools like Qwilr ($35–$59/seat/mo) and PandaDoc ($49/seat/mo) add up quickly—mostly to render a clean web page where a client can check optional scope add-ons, sign, and pay a 50% kickoff deposit.
 
 Key technical details:
 - **Stack:** Next.js App Router, TypeScript, Tailwind CSS, embedded WAL SQLite (`better-sqlite3`) for instant zero-config boot, plus a matching PostgreSQL schema (`db/schema.postgres.sql`) and Docker Compose setup.
 - **Deterministic Integer-Cent Pricing:** All unit prices, optional add-on toggles, bounded quantity steppers, basis-point tax rates, and deposit percentages are calculated in integer cents (`BigInt` half-up rounding). During acceptance, the server authoritatively recomputes totals from DB items and rejects any client-tampered total with HTTP 409.
-- **Tamper-Evident E-Signatures:** Clients draw on an HTML5 `<canvas>` (strict PNG data URI validation + byte cap) or type a signature. Acceptance generates a canonical sorted-JSON payload (`cosine.acceptance.v1`) sealed with SHA-256 alongside IP, User-Agent, and UTC timestamp, and permanently locks the proposal against post-signature edits or re-signing.
+- **Tamper-Evident E-Signatures:** Clients draw on an HTML5 `<canvas>` (strict PNG data URI validation + byte cap) or type a signature. Acceptance generates a canonical sorted-JSON payload (`cosign.acceptance.v1`) sealed with SHA-256 alongside IP, User-Agent, and UTC timestamp, and permanently locks the proposal against post-signature edits or re-signing.
 - **Stripe Deposit Checkout + Local Simulator:** Creates real Stripe Checkout Sessions for the exact locked deposit cents when `STRIPE_SECRET_KEY` is configured, and falls back to a persisted Test-Mode Simulator when unconfigured so anyone can test `Draft → Sent → Viewed → Signed → Deposit Paid` locally. `/api/webhooks/stripe` verifies `stripe-signature` HMAC-SHA256 with `timingSafeEqual` and deduplicates event IDs transactionally.
 
 Repo: https://github.com/jh1nresh/cosign
@@ -75,12 +75,12 @@ Would love feedback on the receipt format, self-hosting DX, and what CRM/account
 ## 3. Reddit `r/selfhosted` Post
 
 **Title:**
-Cosine — Open-source self-hosted alternative to Qwilr & PandaDoc (interactive web proposals, e-signatures, Stripe deposits)
+Cosign — Open-source self-hosted alternative to Qwilr & PandaDoc (interactive web proposals, e-signatures, Stripe deposits)
 
 **Body:**
 Hey r/selfhosted!
 
-I built **Cosine**, a self-hostable interactive web proposal & deposit app for freelancers, studios, and agencies who are tired of paying $49–$59/seat/month for Qwilr or PandaDoc.
+I built **Cosign**, a self-hostable interactive web proposal & deposit app for freelancers, studios, and agencies who are tired of paying $49–$59/seat/month for Qwilr or PandaDoc.
 
 **What it does out of the box:**
 - **Interactive Client Proposals (`/p/[slug]`):** Block-based web proposals with client-selectable optional add-ons, bounded quantity steppers, recurring vs one-time line items, and automatic tax/deposit math.

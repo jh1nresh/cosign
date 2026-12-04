@@ -24,7 +24,7 @@ function safeEqualString(a: string, b: string): boolean {
  */
 export function deriveAdminSessionCookieValue(token: string): string {
   return createHmac("sha256", token)
-    .update("cosine-admin-session-v1")
+    .update("cosign-admin-session-v1")
     .digest("hex");
 }
 

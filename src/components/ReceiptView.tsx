@@ -63,7 +63,7 @@ export function ReceiptView({
           <div className="border-b border-[#1F1B16]/[0.08] bg-[#F7F4EE] px-8 py-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <span className="font-mono text-[12px] tracking-[0.01em] text-[#7B7266]">
-                Cosine acceptance certificate · {receipt.id}
+                Cosign acceptance certificate · {receipt.id}
               </span>
               {integrityValid ? (
                 <span className="inline-flex items-center gap-2 font-mono text-[12px] font-medium text-[#15803D]">

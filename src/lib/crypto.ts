@@ -68,7 +68,7 @@ export function buildCanonicalReceipt(input: ReceiptHashInput): {
     }));
 
   const payloadObject = {
-    schemaVersion: "cosine.acceptance.v1",
+    schemaVersion: "cosign.acceptance.v1",
     proposal: {
       id: input.proposalId,
       slug: input.proposalSlug,

@@ -11,7 +11,7 @@ export async function GET() {
     db.prepare("SELECT 1").get();
     return NextResponse.json({
       ok: true,
-      service: "cosine",
+      service: "cosign",
       database: getDatabaseAdapterInfo(),
       stripeMode: isStripeConfigured() ? "live" : "simulator",
       adminAuthProtected: isAdminAuthRequired(),

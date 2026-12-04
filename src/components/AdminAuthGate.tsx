@@ -46,7 +46,7 @@ export function AdminAuthGate({ onAuthenticated }: AdminAuthGateProps) {
           Unlock agency studio
         </h1>
         <p className="mt-2 text-[14px] leading-6 text-[#A1A1A6]">
-          This Cosine instance is protected by{" "}
+          This Cosign instance is protected by{" "}
           <code className="rounded-[4px] bg-[#232325] px-1.5 py-0.5 font-mono text-[12px] text-[#EDEDED]">
             COSIGN_ADMIN_TOKEN
           </code>
@@ -89,7 +89,7 @@ export function AdminAuthGate({ onAuthenticated }: AdminAuthGateProps) {
             className="inline-flex items-center gap-2 text-[13px] text-[#85858B] transition-colors duration-150 hover:text-[#EDEDED]"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
-            Return to Cosine
+            Return to Cosign
           </Link>
         </div>
       </div>

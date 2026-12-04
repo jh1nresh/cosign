@@ -1,10 +1,10 @@
 /**
- * Cosine Enterprise / Cloud Pro (`ee/`) Commercial Feature Boundary
+ * Cosign Enterprise / Cloud Pro (`ee/`) Commercial Feature Boundary
  *
- * Core Cosine is licensed under AGPL-3.0.
- * Modules inside `ee/` define the clean Open-Core boundary for Cosine Cloud Pro ($29/mo)
+ * Core Cosign is licensed under AGPL-3.0.
+ * Modules inside `ee/` define the clean Open-Core boundary for Cosign Cloud Pro ($29/mo)
  * and Enterprise self-hosted licenses:
- *   - Remove "Built with Cosine" client footer badge
+ *   - Remove "Built with Cosign" client footer badge
  *   - Custom proposal domains (e.g. proposals.agency.com)
  *   - CRM sync webhooks (HubSpot, Pipedrive, Attio, Salesforce)
  *   - Team approvals & multi-signer countersignature workflows
@@ -94,7 +94,7 @@ export async function dispatchEnterpriseCrmHook(
   if (!isEnterpriseFeatureEnabled("crm_sync_webhooks")) {
     return {
       dispatched: false,
-      reason: "CRM sync webhooks require Cosine Cloud Pro or Enterprise license.",
+      reason: "CRM sync webhooks require Cosign Cloud Pro or Enterprise license.",
     };
   }
   return {

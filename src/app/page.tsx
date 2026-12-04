@@ -130,36 +130,36 @@ export default function HomePage() {
 
       {/* Full-Bleed Architectural Scene Hero + Rising Ivory Paper Proposal */}
       <section className="relative overflow-hidden bg-[#161513]">
-        {/* Scene backdrop: sunlit travertine arch on right, calm charcoal concrete shadow on left */}
+        {/* Scene backdrop: ivory cotton-rag proposal sheet, brass fountain pen, and contract seal on dark basalt desk */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[680px] sm:h-[760px]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] sm:h-[600px] lg:left-auto lg:right-0 lg:w-[75%] lg:max-w-[1140px]"
         >
           <picture>
             <source srcSet="/images/hero-scene.webp" type="image/webp" />
             <img
               src="/images/hero-scene.jpg"
-              alt=""
+              alt="Ivory cotton-rag proposal sheet with signature rule, matte-black and brushed-brass fountain pen, and solid brass contract seal on a dark basalt desk"
               width={1376}
               height={768}
               fetchPriority="high"
-              className="h-full w-full object-cover object-[72%_22%] opacity-90"
+              className="h-full w-full object-cover object-[68%_50%] opacity-95"
             />
           </picture>
-          {/* Left calm shadow blend for high-contrast typography */}
+          {/* Left calm shadow blend into #161513 for razor-readable typography and zero seam */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, #161513 0%, rgba(22,21,19,0.92) 34%, rgba(22,21,19,0.42) 60%, rgba(22,21,19,0.12) 100%)",
+                "linear-gradient(90deg, #161513 0%, rgba(22,21,19,0.94) 16%, rgba(22,21,19,0.48) 32%, rgba(22,21,19,0.04) 48%, rgba(22,21,19,0) 94%, rgba(22,21,19,0.45) 100%)",
             }}
           />
-          {/* Bottom seamless blend into Warm Charcoal page surface */}
+          {/* Top and bottom seamless blend into Warm Charcoal (#161513) behind header and rising proposal card */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(22,21,19,0.28) 0%, rgba(22,21,19,0.08) 38%, rgba(22,21,19,0.72) 76%, #161513 100%)",
+                "linear-gradient(180deg, #161513 0%, rgba(22,21,19,0.38) 12%, rgba(22,21,19,0) 26%, rgba(22,21,19,0) 64%, rgba(22,21,19,0.76) 86%, #161513 100%)",
             }}
           />
         </div>

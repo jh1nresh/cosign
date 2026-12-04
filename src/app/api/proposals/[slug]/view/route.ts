@@ -1,21 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isDomainOrValidationError, recordProposalView } from "@/lib/store";
+import { jsonError, recordProposalView } from "@/lib/store";
 
-type RouteContext = { params: Promise<{ slug: string }> };
-
-export async function POST(request: NextRequest, context: RouteContext) {
-  const { slug } = await context.params;
+export async function POST(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   try {
-    const forwarded = request.headers.get("x-forwarded-for");
-    const ipAddress = forwarded ? forwarded.split(",")[0].trim() : "127.0.0.1";
-    const userAgent = request.headers.get("user-agent") || "Unknown browser";
-
-    const result = recordProposalView(slug, { ipAddress, userAgent });
-    return NextResponse.json(result);
+    const ipAddress = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "127.0.0.1";
+    return NextResponse.json(recordProposalView((await params).slug, { ipAddress, userAgent: req.headers.get("user-agent") || "Unknown browser" }));
   } catch (err) {
-    if (isDomainOrValidationError(err)) {
-      return NextResponse.json({ error: err.message }, { status: err.statusCode });
-    }
-    return NextResponse.json({ error: "Failed to record view." }, { status: 500 });
+    return jsonError(err, "Failed to record view.");
   }
 }

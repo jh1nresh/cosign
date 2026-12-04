@@ -1,46 +1,16 @@
 @import "tailwindcss";
 
+@custom-variant hover-fine (@media (hover: hover) and (pointer: fine));
+
 @theme inline {
-  --font-sans: var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
-  /* Warm Charcoal Dark — Landing & Proposal Studio Backdrop */
-  --charcoal-deep: #12110f;
   --charcoal-bg: #161513;
-  --charcoal-card: #1c1a18;
-  --charcoal-raised: #262421;
-  --charcoal-hairline: rgba(239, 233, 222, 0.08);
   --charcoal-text: #efe9de;
-  --charcoal-secondary: #aaa398;
-  --charcoal-muted: #8a847a;
-
-  /* Warm Paper Light — Physical Monograph Proposal Sheet */
-  --paper-bg: #f7f4ee;
-  --paper-surface: #fdfbf7;
-  --paper-raised: #efe9df;
-  --paper-hairline: rgba(31, 27, 22, 0.08);
-  --paper-ink: #1f1b16;
-  --paper-secondary: #5e554a;
-  --paper-muted: #7b7266;
-
-  /* Graphite Dark — Agency Studio Dashboard & Editor */
-  --graphite-deep: #0f0f10;
-  --graphite-bg: #141415;
-  --graphite-card: #19191b;
-  --graphite-raised: #232325;
-  --graphite-hairline: rgba(237, 237, 237, 0.08);
-  --graphite-text: #ededed;
-  --graphite-secondary: #a1a1a6;
-  --graphite-muted: #85858b;
-
-  /* Brushed Brass Accent */
-  --brass: #c9a66b;
-  --brass-ink: #8c6a2e;
-
-  /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -56,6 +26,10 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .font-editorial {
@@ -78,46 +52,29 @@ body {
   }
 }
 
-.animate-fade-rise {
-  animation: cosign-fade-rise 420ms var(--ease-out) both;
-}
-
-.animate-fade-rise-delay-1 {
-  animation: cosign-fade-rise 420ms var(--ease-out) 50ms both;
-}
-
-.animate-fade-rise-delay-2 {
-  animation: cosign-fade-rise 420ms var(--ease-out) 100ms both;
-}
-
-.animate-fade-rise-delay-3 {
-  animation: cosign-fade-rise 460ms var(--ease-out) 150ms both;
-}
+.animate-fade-rise { animation: cosign-fade-rise 420ms var(--ease-out) both; }
+.animate-fade-rise-delay-1 { animation: cosign-fade-rise 420ms var(--ease-out) 50ms both; }
+.animate-fade-rise-delay-2 { animation: cosign-fade-rise 420ms var(--ease-out) 100ms both; }
+.animate-fade-rise-delay-3 { animation: cosign-fade-rise 460ms var(--ease-out) 150ms both; }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-fade-rise,
   .animate-fade-rise-delay-1,
   .animate-fade-rise-delay-2,
   .animate-fade-rise-delay-3 {
     animation: none;
   }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
 
-/* Crisp architectural print styles for /p/[slug]/receipt PDF export */
 @media print {
-  @page {
-    margin: 0.6in;
-  }
-  html,
-  body {
-    background: #ffffff !important;
-    color: #1f1b16 !important;
-  }
-  .no-print {
-    display: none !important;
-  }
-  .print-flat {
-    box-shadow: none !important;
-    border-color: #d4d0c8 !important;
-  }
+  @page { margin: 0.6in; }
+  html, body { background: #ffffff !important; color: #1f1b16 !important; }
+  .no-print { display: none !important; }
+  .print-flat { box-shadow: none !important; border-color: #d4d0c8 !important; }
 }

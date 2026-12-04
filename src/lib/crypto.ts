@@ -1,5 +1,5 @@
 import { createHash } from "crypto";
-import { AcceptanceReceipt, ComputedLineItem, PricingSummary, SignatureType } from "./types";
+import { AcceptanceReceipt, PricingSummary, SignatureType } from "./types";
 
 /**
  * Recursively serializes JSON with lexicographically sorted object keys
@@ -10,19 +10,27 @@ export function canonicalJsonStringify(value: unknown): string {
     return JSON.stringify(value);
   }
   if (Array.isArray(value)) {
-    return "[" + value.map((item) => canonicalJsonStringify(item)).join(",") + "]";
+    let out = "[";
+    for (let i = 0; i < value.length; i++) {
+      if (i > 0) out += ",";
+      out += canonicalJsonStringify(value[i]);
+    }
+    return out + "]";
   }
   const obj = value as Record<string, unknown>;
-  const keys = Object.keys(obj)
-    .filter((k) => obj[k] !== undefined)
-    .sort();
-  return (
-    "{" +
-    keys
-      .map((k) => `${JSON.stringify(k)}:${canonicalJsonStringify(obj[k])}`)
-      .join(",") +
-    "}"
-  );
+  const keys = Object.keys(obj);
+  if (keys.length > 1) keys.sort();
+  let out = "{";
+  let first = true;
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    const v = obj[k];
+    if (v === undefined) continue;
+    if (!first) out += ",";
+    first = false;
+    out += `${JSON.stringify(k)}:${canonicalJsonStringify(v)}`;
+  }
+  return out + "}";
 }
 
 export function sha256Hex(input: string): string {
@@ -45,66 +53,49 @@ export interface ReceiptHashInput {
   userAgent: string;
 }
 
+const j = JSON.stringify;
+
+/**
+ * Builds the canonical cosign.acceptance.v1 JSON payload directly in sorted key order
+ * (byte-for-byte identical to canonicalJsonStringify) and returns its SHA-256 digest.
+ */
 export function buildCanonicalReceipt(input: ReceiptHashInput): {
   signatureSha256: string;
   canonicalPayload: string;
   receiptHash: string;
 } {
   const signatureSha256 = sha256Hex(input.signatureData);
+  const items = input.pricing.selectedItems;
+  const sorted = items.length > 1 ? [...items].sort((a, b) => a.id.localeCompare(b.id)) : items;
 
-  // Sort selected items deterministically by item id
-  const normalizedItems: Array<Pick<
-    ComputedLineItem,
-    "id" | "name" | "unitPriceCents" | "billingCycle" | "quantity" | "lineTotalCents"
-  >> = [...input.pricing.selectedItems]
-    .sort((a, b) => a.id.localeCompare(b.id))
-    .map((item) => ({
-      id: item.id,
-      name: item.name,
-      unitPriceCents: item.unitPriceCents,
-      billingCycle: item.billingCycle,
-      quantity: item.quantity,
-      lineTotalCents: item.lineTotalCents,
-    }));
+  let itemsJson = "[";
+  for (let i = 0; i < sorted.length; i++) {
+    const it = sorted[i];
+    if (i > 0) itemsJson += ",";
+    itemsJson +=
+      `{"billingCycle":${j(it.billingCycle)},"id":${j(it.id)},"lineTotalCents":${it.lineTotalCents},` +
+      `"name":${j(it.name)},"quantity":${it.quantity},"unitPriceCents":${it.unitPriceCents}}`;
+  }
+  itemsJson += "]";
 
-  const payloadObject = {
-    schemaVersion: "cosign.acceptance.v1",
-    proposal: {
-      id: input.proposalId,
-      slug: input.proposalSlug,
-      title: input.proposalTitle,
-      currency: input.pricing.currency,
-    },
-    selectedItems: normalizedItems,
-    totals: {
-      oneTimeSubtotalCents: input.pricing.oneTimeSubtotalCents,
-      monthlySubtotalCents: input.pricing.monthlySubtotalCents,
-      subtotalCents: input.pricing.subtotalCents,
-      taxBps: input.pricing.taxBps,
-      taxCents: input.pricing.taxCents,
-      totalCents: input.pricing.totalCents,
-      depositPercent: input.pricing.depositPercent,
-      depositCents: input.pricing.depositCents,
-      balanceDueLaterCents: input.pricing.balanceDueLaterCents,
-    },
-    signer: {
-      fullName: input.signerName,
-      email: input.signerEmail,
-      title: input.signerTitle,
-      company: input.signerCompany,
-      signatureType: input.signatureType,
-      signatureSha256,
-    },
-    audit: {
-      acceptedAt: input.acceptedAt,
-      ipAddress: input.ipAddress,
-      userAgent: input.userAgent,
-    },
+  const p = input.pricing;
+  // Exact lexicographical key order: audit, proposal, schemaVersion, selectedItems, signer, totals
+  const canonicalPayload =
+    `{"audit":{"acceptedAt":${j(input.acceptedAt)},"ipAddress":${j(input.ipAddress)},"userAgent":${j(input.userAgent)}},` +
+    `"proposal":{"currency":${j(p.currency)},"id":${j(input.proposalId)},"slug":${j(input.proposalSlug)},"title":${j(input.proposalTitle)}},` +
+    `"schemaVersion":"cosign.acceptance.v1",` +
+    `"selectedItems":${itemsJson},` +
+    `"signer":{"company":${j(input.signerCompany)},"email":${j(input.signerEmail)},"fullName":${j(input.signerName)},` +
+    `"signatureSha256":${j(signatureSha256)},"signatureType":${j(input.signatureType)},"title":${j(input.signerTitle)}},` +
+    `"totals":{"balanceDueLaterCents":${p.balanceDueLaterCents},"depositCents":${p.depositCents},"depositPercent":${p.depositPercent},` +
+    `"monthlySubtotalCents":${p.monthlySubtotalCents},"oneTimeSubtotalCents":${p.oneTimeSubtotalCents},` +
+    `"subtotalCents":${p.subtotalCents},"taxBps":${p.taxBps},"taxCents":${p.taxCents},"totalCents":${p.totalCents}}}`;
+
+  return {
+    signatureSha256,
+    canonicalPayload,
+    receiptHash: sha256Hex(canonicalPayload),
   };
-
-  const canonicalPayload = canonicalJsonStringify(payloadObject);
-  const receiptHash = sha256Hex(canonicalPayload);
-  return { signatureSha256, canonicalPayload, receiptHash };
 }
 
 export function verifyReceiptIntegrity(receipt: AcceptanceReceipt): {
@@ -112,9 +103,6 @@ export function verifyReceiptIntegrity(receipt: AcceptanceReceipt): {
   recomputedHash: string;
   signatureMatch: boolean;
 } {
-  const recomputedSigHash = sha256Hex(receipt.signatureData);
-  const signatureMatch = recomputedSigHash === receipt.signatureSha256;
-
   const rebuilt = buildCanonicalReceipt({
     proposalId: receipt.proposalId,
     proposalSlug: receipt.proposalSlug,
@@ -143,14 +131,11 @@ export function verifyReceiptIntegrity(receipt: AcceptanceReceipt): {
     userAgent: receipt.userAgent,
   });
 
+  const signatureMatch = rebuilt.signatureSha256 === receipt.signatureSha256;
   const valid =
     signatureMatch &&
     rebuilt.receiptHash === receipt.receiptHash &&
     rebuilt.canonicalPayload === receipt.canonicalPayload;
 
-  return {
-    valid,
-    recomputedHash: rebuilt.receiptHash,
-    signatureMatch,
-  };
+  return { valid, recomputedHash: rebuilt.receiptHash, signatureMatch };
 }

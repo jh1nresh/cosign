@@ -1,58 +1,30 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isRequestAuthorizedAdmin } from "@/lib/auth";
-import {
-  deleteProposal,
-  getProposalById,
-  isDomainOrValidationError,
-  updateProposal,
-  UpdateProposalInput,
-} from "@/lib/store";
+import { deleteProposal, getProposalById, jsonError, updateProposal, UpdateProposalInput } from "@/lib/store";
 
-type RouteContext = { params: Promise<{ id: string }> };
+type Ctx = { params: Promise<{ id: string }> };
 
-export async function GET(request: NextRequest, context: RouteContext) {
-  if (!isRequestAuthorizedAdmin(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-  const { id } = await context.params;
-  const proposal = getProposalById(id);
-  if (!proposal) {
-    return NextResponse.json({ error: "Proposal not found." }, { status: 404 });
-  }
-  return NextResponse.json({ proposal });
+export async function GET(req: NextRequest, { params }: Ctx) {
+  if (!isRequestAuthorizedAdmin(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const proposal = getProposalById((await params).id);
+  return proposal ? NextResponse.json({ proposal }) : NextResponse.json({ error: "Proposal not found." }, { status: 404 });
 }
 
-export async function PATCH(request: NextRequest, context: RouteContext) {
-  if (!isRequestAuthorizedAdmin(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-  const { id } = await context.params;
+export async function PATCH(req: NextRequest, { params }: Ctx) {
+  if (!isRequestAuthorizedAdmin(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
-    const body = (await request.json()) as UpdateProposalInput;
-    const proposal = updateProposal(id, body);
-    return NextResponse.json({ proposal });
+    return NextResponse.json({ proposal: updateProposal((await params).id, (await req.json()) as UpdateProposalInput) });
   } catch (err) {
-    if (isDomainOrValidationError(err)) {
-      return NextResponse.json({ error: err.message }, { status: err.statusCode });
-    }
-    const message = err instanceof Error ? err.message : "Failed to update proposal.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return jsonError(err, "Failed to update proposal.");
   }
 }
 
-export async function DELETE(request: NextRequest, context: RouteContext) {
-  if (!isRequestAuthorizedAdmin(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-  const { id } = await context.params;
+export async function DELETE(req: NextRequest, { params }: Ctx) {
+  if (!isRequestAuthorizedAdmin(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
-    deleteProposal(id);
+    deleteProposal((await params).id);
     return NextResponse.json({ deleted: true });
   } catch (err) {
-    if (isDomainOrValidationError(err)) {
-      return NextResponse.json({ error: err.message }, { status: err.statusCode });
-    }
-    const message = err instanceof Error ? err.message : "Failed to delete proposal.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return jsonError(err, "Failed to delete proposal.");
   }
 }

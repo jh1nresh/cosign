@@ -5,6 +5,9 @@ import {
   PricingSummary,
 } from "./types";
 
+const MAX_SAFE_BIGINT = BigInt(Number.MAX_SAFE_INTEGER);
+const CURRENCY_SYMBOLS: Record<string, string> = { USD: "$", EUR: "€", GBP: "£" };
+
 export class PricingValidationError extends Error {
   statusCode: number;
   constructor(message: string, statusCode = 400) {
@@ -65,11 +68,8 @@ export function validatePricingItem(item: PricingItem): PricingItem {
 }
 
 /**
- * Pure integer-cent deterministic proposal pricing calculator.
- * - Zero floating point arithmetic in money calculations.
- * - Half-up integer rounding for tax (basis points / 10000) and deposit (percent / 100).
- * - Enforces required items (cannot be deselected) and quantity min/max bounds.
- * - Rejects unknown item IDs when selections are explicitly provided.
+ * Pure integer-cent deterministic proposal pricing calculator using BigInt arithmetic
+ * to eliminate float drift and detect safe-integer overflow across all totals.
  */
 export function calculateProposalTotals(
   items: PricingItem[],
@@ -81,36 +81,43 @@ export function calculateProposalTotals(
   const validTaxBps = validateTaxBps(taxBps);
   const validDepositPercent = validateDepositPercent(depositPercent);
 
-  const itemMap = new Map<string, PricingItem>();
-  for (const item of items) {
+  const seenItemIds = new Set<string>();
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    if (seenItemIds.has(item.id)) {
+      throw new PricingValidationError(`Duplicate pricing item id: ${item.id}`);
+    }
+    seenItemIds.add(item.id);
     validatePricingItem(item);
-    itemMap.set(item.id, item);
   }
 
-  const selectionMap = new Map<string, ItemSelectionInput>();
+  let selectionMap: Map<string, ItemSelectionInput> | null = null;
   if (selections) {
-    for (const sel of selections) {
-      if (!itemMap.has(sel.itemId)) {
+    selectionMap = new Map<string, ItemSelectionInput>();
+    for (let i = 0; i < selections.length; i++) {
+      const sel = selections[i];
+      if (!seenItemIds.has(sel.itemId)) {
         throw new PricingValidationError(`Unknown pricing item id: ${sel.itemId}`);
+      }
+      if (selectionMap.has(sel.itemId)) {
+        throw new PricingValidationError(`Duplicate selection for item id: ${sel.itemId}`);
       }
       selectionMap.set(sel.itemId, sel);
     }
   }
 
   const selectedItems: ComputedLineItem[] = [];
-  let oneTimeSubtotalCents = 0;
-  let monthlySubtotalCents = 0;
+  let oneTimeBig = 0n;
+  let monthlyBig = 0n;
 
-  for (const item of items) {
-    const sel = selectionMap.get(item.id);
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    const sel = selectionMap ? selectionMap.get(item.id) : undefined;
 
-    // Required items are ALWAYS included regardless of client attempt to uncheck them
     let isIncluded: boolean;
     if (!item.isOptional) {
       if (sel && sel.selected === false) {
-        throw new PricingValidationError(
-          `Required item "${item.name}" cannot be deselected.`
-        );
+        throw new PricingValidationError(`Required item "${item.name}" cannot be deselected.`);
       }
       isIncluded = true;
     } else if (sel !== undefined) {
@@ -121,7 +128,6 @@ export function calculateProposalTotals(
 
     if (!isIncluded) continue;
 
-    // Resolve and strictly validate quantity
     let quantity = item.quantity;
     if (sel !== undefined) {
       if (!Number.isInteger(sel.quantity)) {
@@ -144,15 +150,15 @@ export function calculateProposalTotals(
       }
     }
 
-    const lineTotalCents = item.unitPriceCents * quantity;
-    if (!Number.isSafeInteger(lineTotalCents)) {
+    const lineBig = BigInt(item.unitPriceCents) * BigInt(quantity);
+    if (lineBig > MAX_SAFE_BIGINT) {
       throw new PricingValidationError("Computed line total exceeds safe integer bounds.");
     }
 
     if (item.billingCycle === "monthly") {
-      monthlySubtotalCents += lineTotalCents;
+      monthlyBig += lineBig;
     } else {
-      oneTimeSubtotalCents += lineTotalCents;
+      oneTimeBig += lineBig;
     }
 
     selectedItems.push({
@@ -163,35 +169,32 @@ export function calculateProposalTotals(
       billingCycle: item.billingCycle,
       isOptional: item.isOptional,
       quantity,
-      lineTotalCents,
+      lineTotalCents: Number(lineBig),
     });
   }
 
-  const subtotalCents = oneTimeSubtotalCents + monthlySubtotalCents;
+  const subtotalBig = oneTimeBig + monthlyBig;
+  const taxBig = (subtotalBig * BigInt(validTaxBps) + 5_000n) / 10_000n;
+  const totalBig = subtotalBig + taxBig;
+  if (totalBig > MAX_SAFE_BIGINT) {
+    throw new PricingValidationError("Computed proposal total exceeds safe integer bounds.");
+  }
 
-  // Integer half-up rounding using BigInt to prevent any overflow or floating-point drift
-  const taxCents = Number(
-    (BigInt(subtotalCents) * BigInt(validTaxBps) + 5_000n) / 10_000n
-  );
-  const totalCents = subtotalCents + taxCents;
-
-  const depositCents = Number(
-    (BigInt(totalCents) * BigInt(validDepositPercent) + 50n) / 100n
-  );
-  const balanceDueLaterCents = totalCents - depositCents;
+  const depositBig = (totalBig * BigInt(validDepositPercent) + 50n) / 100n;
+  const balanceBig = totalBig - depositBig;
 
   return {
     currency,
     selectedItems,
-    oneTimeSubtotalCents,
-    monthlySubtotalCents,
-    subtotalCents,
+    oneTimeSubtotalCents: Number(oneTimeBig),
+    monthlySubtotalCents: Number(monthlyBig),
+    subtotalCents: Number(subtotalBig),
     taxBps: validTaxBps,
-    taxCents,
-    totalCents,
+    taxCents: Number(taxBig),
+    totalCents: Number(totalBig),
     depositPercent: validDepositPercent,
-    depositCents,
-    balanceDueLaterCents,
+    depositCents: Number(depositBig),
+    balanceDueLaterCents: Number(balanceBig),
   };
 }
 
@@ -203,27 +206,23 @@ export function defaultSelectionsForItems(items: PricingItem[]): ItemSelectionIn
   }));
 }
 
-export function formatCents(cents: number, currency = "USD"): string {
+function formatMoney(cents: number, currency: string, alwaysShowCents: boolean): string {
   const safeCents = Number.isFinite(cents) ? Math.trunc(cents) : 0;
-  const negative = safeCents < 0;
   const absCents = Math.abs(safeCents);
-  const dollars = Math.floor(absCents / 100);
+  const dollars = Math.floor(absCents / 100).toLocaleString("en-US");
   const remainder = absCents % 100;
+  const symbol = CURRENCY_SYMBOLS[currency] ?? "$";
+  const centsStr =
+    alwaysShowCents || remainder !== 0 ? `.${String(remainder).padStart(2, "0")}` : "";
+  return `${safeCents < 0 ? "-" : ""}${symbol}${dollars}${centsStr}`;
+}
 
-  const symbol = currency === "EUR" ? "€" : currency === "GBP" ? "£" : "$";
-  const formattedDollars = dollars.toLocaleString("en-US");
-  const centsStr = remainder === 0 ? "" : `.${String(remainder).padStart(2, "0")}`;
-  return `${negative ? "-" : ""}${symbol}${formattedDollars}${centsStr}`;
+export function formatCents(cents: number, currency = "USD"): string {
+  return formatMoney(cents, currency, false);
 }
 
 export function formatCentsExact(cents: number, currency = "USD"): string {
-  const safeCents = Number.isFinite(cents) ? Math.trunc(cents) : 0;
-  const negative = safeCents < 0;
-  const absCents = Math.abs(safeCents);
-  const dollars = Math.floor(absCents / 100);
-  const remainder = absCents % 100;
-  const symbol = currency === "EUR" ? "€" : currency === "GBP" ? "£" : "$";
-  return `${negative ? "-" : ""}${symbol}${dollars.toLocaleString("en-US")}.${String(remainder).padStart(2, "0")}`;
+  return formatMoney(cents, currency, true);
 }
 
 export function formatTaxBps(taxBps: number): string {

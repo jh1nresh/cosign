@@ -1,28 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  getStripeWebhookSecret,
-  StripeVerificationError,
-  verifyStripeWebhookSignature,
-} from "@/lib/stripe";
-import {
-  isDomainOrValidationError,
-  processStripeWebhookEvent,
-  StripeCheckoutEventPayload,
-} from "@/lib/store";
+import { getStripeWebhookSecret, StripeVerificationError, verifyStripeWebhookSignature } from "@/lib/stripe";
+import { jsonError, processStripeWebhookEvent, StripeCheckoutEventPayload } from "@/lib/store";
 import { dispatchEnterpriseCrmHook } from "../../../../../ee";
 
-export async function POST(request: NextRequest) {
-  const rawBody = await request.text();
-  const signatureHeader = request.headers.get("stripe-signature");
-  const webhookSecret = getStripeWebhookSecret();
-
+export async function POST(req: NextRequest) {
+  const rawBody = await req.text();
   try {
-    verifyStripeWebhookSignature(rawBody, signatureHeader, webhookSecret);
+    verifyStripeWebhookSignature(rawBody, req.headers.get("stripe-signature"), getStripeWebhookSecret());
   } catch (err) {
-    if (err instanceof StripeVerificationError) {
-      return NextResponse.json({ error: err.message }, { status: err.statusCode });
-    }
-    return NextResponse.json({ error: "Webhook signature verification failed." }, { status: 400 });
+    const status = err instanceof StripeVerificationError ? err.statusCode : 400;
+    return NextResponse.json({ error: err instanceof Error ? err.message : "Webhook signature verification failed." }, { status });
   }
 
   let event: StripeCheckoutEventPayload;
@@ -35,22 +22,10 @@ export async function POST(request: NextRequest) {
   try {
     const result = processStripeWebhookEvent(event, "stripe");
     if (result.processed && !result.duplicate && event.type === "checkout.session.completed") {
-      await dispatchEnterpriseCrmHook("deposit.paid", {
-        eventId: event.id,
-        proposalId: result.proposalId,
-        provider: "stripe",
-      });
+      await dispatchEnterpriseCrmHook("deposit.paid", { eventId: event.id, proposalId: result.proposalId, provider: "stripe" });
     }
-    return NextResponse.json({
-      received: true,
-      processed: result.processed,
-      duplicate: result.duplicate,
-    });
+    return NextResponse.json({ received: true, processed: result.processed, duplicate: result.duplicate });
   } catch (err) {
-    if (isDomainOrValidationError(err)) {
-      return NextResponse.json({ error: err.message }, { status: err.statusCode });
-    }
-    const message = err instanceof Error ? err.message : "Webhook processing failed.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return jsonError(err, "Webhook processing failed.");
   }
 }

@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS proposals (
   status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','sent','viewed','signed','paid')),
   blocks_json JSONB NOT NULL,
   pricing_items_json JSONB NOT NULL,
+  estimated_total_cents BIGINT NOT NULL DEFAULT -1,
   view_count INTEGER NOT NULL DEFAULT 0,
   last_viewed_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -40,15 +41,15 @@ CREATE TABLE IF NOT EXISTS acceptance_receipts (
   signature_data TEXT NOT NULL,
   signature_sha256 TEXT NOT NULL,
   selected_items_json JSONB NOT NULL,
-  one_time_subtotal_cents BIGINT NOT NULL,
-  monthly_subtotal_cents BIGINT NOT NULL,
-  subtotal_cents BIGINT NOT NULL,
-  tax_bps INTEGER NOT NULL,
-  tax_cents BIGINT NOT NULL,
-  total_cents BIGINT NOT NULL,
-  deposit_percent INTEGER NOT NULL,
-  deposit_cents BIGINT NOT NULL,
-  balance_due_later_cents BIGINT NOT NULL,
+  one_time_subtotal_cents BIGINT NOT NULL CHECK (one_time_subtotal_cents >= 0),
+  monthly_subtotal_cents BIGINT NOT NULL CHECK (monthly_subtotal_cents >= 0),
+  subtotal_cents BIGINT NOT NULL CHECK (subtotal_cents >= 0),
+  tax_bps INTEGER NOT NULL CHECK (tax_bps >= 0 AND tax_bps <= 10000),
+  tax_cents BIGINT NOT NULL CHECK (tax_cents >= 0),
+  total_cents BIGINT NOT NULL CHECK (total_cents = subtotal_cents + tax_cents),
+  deposit_percent INTEGER NOT NULL CHECK (deposit_percent >= 0 AND deposit_percent <= 100),
+  deposit_cents BIGINT NOT NULL CHECK (deposit_cents >= 0 AND deposit_cents <= total_cents),
+  balance_due_later_cents BIGINT NOT NULL CHECK (balance_due_later_cents = total_cents - deposit_cents),
   accepted_at TIMESTAMPTZ NOT NULL,
   ip_address TEXT NOT NULL,
   user_agent TEXT NOT NULL,
@@ -74,7 +75,7 @@ CREATE TABLE IF NOT EXISTS checkout_sessions (
   receipt_id TEXT NOT NULL REFERENCES acceptance_receipts(id) ON DELETE CASCADE,
   provider TEXT NOT NULL CHECK (provider IN ('stripe','simulator')),
   external_session_id TEXT NOT NULL UNIQUE,
-  amount_cents BIGINT NOT NULL,
+  amount_cents BIGINT NOT NULL CHECK (amount_cents > 0),
   currency TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','completed','expired')),
   checkout_url TEXT NOT NULL,
@@ -92,5 +93,8 @@ CREATE TABLE IF NOT EXISTS processed_webhook_events (
 
 CREATE INDEX IF NOT EXISTS idx_proposals_slug ON proposals(slug);
 CREATE INDEX IF NOT EXISTS idx_proposals_status ON proposals(status);
+CREATE INDEX IF NOT EXISTS idx_proposals_updated_at ON proposals(updated_at DESC);
 CREATE INDEX IF NOT EXISTS idx_views_proposal_id ON proposal_views(proposal_id, viewed_at DESC);
+CREATE INDEX IF NOT EXISTS idx_views_viewed_at ON proposal_views(viewed_at DESC);
 CREATE INDEX IF NOT EXISTS idx_checkout_proposal_id ON checkout_sessions(proposal_id);
+CREATE INDEX IF NOT EXISTS idx_checkout_proposal_provider ON checkout_sessions(proposal_id, provider);

@@ -1,36 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isRequestAuthorizedAdmin } from "@/lib/auth";
-import {
-  createProposal,
-  CreateProposalInput,
-  getDashboardMetrics,
-  isDomainOrValidationError,
-  listProposals,
-} from "@/lib/store";
+import { createProposal, CreateProposalInput, getDashboardMetrics, jsonError, listProposals } from "@/lib/store";
 
-export async function GET(request: NextRequest) {
-  if (!isRequestAuthorizedAdmin(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-  const proposals = listProposals();
-  const metrics = getDashboardMetrics();
-  return NextResponse.json({ proposals, metrics });
+export async function GET(req: NextRequest) {
+  if (!isRequestAuthorizedAdmin(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  return NextResponse.json({ proposals: listProposals(), metrics: getDashboardMetrics() });
 }
 
-export async function POST(request: NextRequest) {
-  if (!isRequestAuthorizedAdmin(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
+export async function POST(req: NextRequest) {
+  if (!isRequestAuthorizedAdmin(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
-    const body = (await request.json()) as CreateProposalInput;
-    const proposal = createProposal(body);
-    return NextResponse.json({ proposal }, { status: 201 });
+    return NextResponse.json({ proposal: createProposal((await req.json()) as CreateProposalInput) }, { status: 201 });
   } catch (err) {
-    if (isDomainOrValidationError(err)) {
-      return NextResponse.json({ error: err.message }, { status: err.statusCode });
-    }
-    const message = err instanceof Error ? err.message : "Failed to create proposal.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return jsonError(err, "Failed to create proposal.");
   }
 }

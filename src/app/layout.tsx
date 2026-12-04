@@ -28,6 +28,10 @@ export const metadata: Metadata = {
   title: "Cosign — Interactive Web Proposals, E-Signatures & Stripe Deposits",
   description:
     "Interactive web proposals with selectable scope, tamper-evident SHA-256 e-signatures, and Stripe deposits for design studios and agencies.",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({

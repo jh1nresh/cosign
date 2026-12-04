@@ -5,6 +5,8 @@ import { isStripeConfigured } from "@/lib/stripe";
 import { isAdminAuthRequired } from "@/lib/auth";
 import { getEnterpriseEntitlements } from "../../../../ee";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     const db = getDb();

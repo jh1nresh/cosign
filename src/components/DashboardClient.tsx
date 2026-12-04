@@ -22,6 +22,7 @@ import { calculateProposalTotals } from "@/lib/pricing";
 import { STATUS_STYLES, formatWholeDollars } from "@/lib/accents";
 import { AdminAuthGate } from "./AdminAuthGate";
 import { PipelineChart } from "./PipelineChart";
+import { CosignLogo } from "./CosignLogo";
 
 interface DashboardClientProps {
   stripeMode: "live" | "simulator";
@@ -183,9 +184,7 @@ export function DashboardClient({
           {/* Brand Row */}
           <div className="flex h-10 items-center justify-between px-2">
             <Link href="/" className="inline-flex items-center gap-3">
-              <span className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-[#EDEDED]/15 bg-[#19191B] font-editorial text-[16px] leading-none font-normal text-[#EDEDED]">
-                C
-              </span>
+              <CosignLogo size={28} tone="dark" framed className="shrink-0" />
               <span className="text-[16px] leading-none font-medium tracking-[-0.01em] text-[#EDEDED]">
                 Cosign
               </span>
@@ -328,9 +327,10 @@ export function DashboardClient({
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-[#EDEDED]/15 bg-[#19191B] font-editorial text-[16px] text-[#EDEDED] lg:hidden"
+              className="inline-flex shrink-0 items-center justify-center rounded-[6px] lg:hidden"
+              title="Cosign Home"
             >
-              C
+              <CosignLogo size={28} tone="dark" framed />
             </Link>
             <div>
               <h1 className="text-[20px] leading-tight font-medium tracking-[-0.015em] text-[#EDEDED]">

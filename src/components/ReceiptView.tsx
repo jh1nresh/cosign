@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { AcceptanceReceipt, Proposal } from "@/lib/types";
 import { formatCentsExact, formatTaxBps } from "@/lib/pricing";
+import { CosignLogo } from "./CosignLogo";
 
 interface ReceiptViewProps {
   proposal: Proposal;
@@ -62,8 +63,9 @@ export function ReceiptView({
           {/* Header Banner */}
           <div className="border-b border-[#1F1B16]/[0.08] bg-[#F7F4EE] px-8 py-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <span className="font-mono text-[12px] tracking-[0.01em] text-[#7B7266]">
-                Cosign acceptance certificate · {receipt.id}
+              <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.01em] text-[#7B7266]">
+                <CosignLogo size={18} tone="light" className="shrink-0" />
+                <span>Cosign acceptance certificate · {receipt.id}</span>
               </span>
               {integrityValid ? (
                 <span className="inline-flex items-center gap-2 font-mono text-[12px] font-medium text-[#15803D]">

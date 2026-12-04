@@ -26,7 +26,9 @@ export function getDatabaseAdapterInfo(): DatabaseAdapterInfo {
   }
   return {
     driver: "sqlite",
-    target: process.env.COSIGN_DB_PATH || "./data/cosign.db",
+    target:
+      process.env.COSIGN_DB_PATH?.trim() ||
+      (process.env.VERCEL ? "/tmp/cosign/cosign.db" : "./data/cosign.db"),
     postgresSchemaPath: "db/schema.postgres.sql",
     walEnabled: true,
   };

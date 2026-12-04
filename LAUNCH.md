@@ -12,7 +12,8 @@ Stop paying $49–$59/seat/mo for Qwilr & PandaDoc just to send interactive prop
 We built **Cosign** — an open-source (AGPL-3.0) web proposal, e-signature, and Stripe deposit engine you can self-host in 60 seconds.
 
 Try the interactive pricing + signature pad live ↓
-https://github.com/jh1nresh/cosign
+Live demo: https://cosign.jeezlabs.io
+GitHub: https://github.com/jh1nresh/cosign
 
 **Tweet 2 (The Problem)**
 Every agency hits the same wall:
@@ -44,6 +45,7 @@ Need custom domains, CRM webhooks & badge removal? Flat $29/mo Cloud Pro — zer
 docker compose up -d
 ```
 
+Live demo: https://cosign.jeezlabs.io
 Star & try it here: https://github.com/jh1nresh/cosign
 
 ---
@@ -66,6 +68,7 @@ Key technical details:
 - **Tamper-Evident E-Signatures:** Clients draw on an HTML5 `<canvas>` (strict PNG data URI validation + byte cap) or type a signature. Acceptance generates a canonical sorted-JSON payload (`cosign.acceptance.v1`) sealed with SHA-256 alongside IP, User-Agent, and UTC timestamp, and permanently locks the proposal against post-signature edits or re-signing.
 - **Stripe Deposit Checkout + Local Simulator:** Creates real Stripe Checkout Sessions for the exact locked deposit cents when `STRIPE_SECRET_KEY` is configured, and falls back to a persisted Test-Mode Simulator when unconfigured so anyone can test `Draft → Sent → Viewed → Signed → Deposit Paid` locally. `/api/webhooks/stripe` verifies `stripe-signature` HMAC-SHA256 with `timingSafeEqual` and deduplicates event IDs transactionally.
 
+Live demo: https://cosign.jeezlabs.io (try `/p/demo` for an interactive client proposal)
 Repo: https://github.com/jh1nresh/cosign
 
 Would love feedback on the receipt format, self-hosting DX, and what CRM/accounting integrations agencies actually need first.
@@ -94,6 +97,7 @@ I built **Cosign**, a self-hostable interactive web proposal & deposit app for f
 - Protect your admin studio with `COSIGN_ADMIN_TOKEN`
 - Licensed under **AGPL-3.0**
 
+Live demo: https://cosign.jeezlabs.io
 GitHub: https://github.com/jh1nresh/cosign
 
 Happy to answer any questions or take feature requests!

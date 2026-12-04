@@ -32,6 +32,7 @@ import {
   formatTaxBps,
 } from "@/lib/pricing";
 import { AdminAuthGate } from "./AdminAuthGate";
+import { CosignLogo } from "./CosignLogo";
 
 interface EditorClientProps {
   proposalId: string;
@@ -305,9 +306,7 @@ export function EditorClient({ proposalId }: EditorClientProps) {
         <div className="p-4">
           <div className="flex h-10 items-center justify-between px-2">
             <Link href="/" className="inline-flex items-center gap-3">
-              <span className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-[#EDEDED]/15 bg-[#19191B] font-editorial text-[16px] leading-none font-normal text-[#EDEDED]">
-                C
-              </span>
+              <CosignLogo size={28} tone="dark" framed className="shrink-0" />
               <span className="text-[16px] leading-none font-medium tracking-[-0.01em] text-[#EDEDED]">
                 Cosign
               </span>

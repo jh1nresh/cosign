@@ -36,6 +36,7 @@ import {
 } from "@/lib/accents";
 import { sanitizeUrlForHref } from "@/lib/sanitize";
 import { SignaturePad } from "./SignaturePad";
+import { CosignLogo } from "./CosignLogo";
 
 interface ProposalClientViewProps {
   initialProposal: Proposal;
@@ -297,10 +298,10 @@ export function ProposalClientView({
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-[#EFE9DE]/20 bg-[#1C1A18] font-editorial text-[16px] leading-none font-normal text-[#EFE9DE]"
+              className="inline-flex shrink-0 items-center justify-center rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A66B]/60"
               title="Cosign Home"
             >
-              C
+              <CosignLogo size={28} tone="dark" framed />
             </Link>
             <div className="flex min-w-0 items-center gap-2 text-[13px]">
               <span className="truncate font-medium text-[#EFE9DE]">
@@ -347,8 +348,11 @@ export function ProposalClientView({
         <article className="overflow-hidden rounded-[16px] border border-[#EFE9DE]/[0.12] bg-[#FDFBF7] text-[#1F1B16] shadow-[0_28px_72px_rgba(0,0,0,0.48)]">
           {/* Monograph Cover Header */}
           <div className="border-b border-[#1F1B16]/[0.08] bg-[#F7F4EE] px-6 py-10 sm:px-12 sm:py-14">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 font-mono text-[12px] tracking-[0.01em] text-[#7B7266]">
-              <span>Proposal · {proposal.slug}</span>
+            <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[12px] tracking-[0.01em] text-[#7B7266]">
+              <span className="inline-flex items-center gap-2">
+                <CosignLogo size={16} tone="light" className="shrink-0" />
+                <span>Proposal · {proposal.slug}</span>
+              </span>
               {proposal.validUntil && (
                 <span>Valid through {proposal.validUntil}</span>
               )}
@@ -1103,9 +1107,7 @@ export function ProposalClientView({
               href="/"
               className="inline-flex items-center gap-2 text-[12px] text-[#8A847A] transition-colors duration-150 hover:text-[#EFE9DE]"
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-[4px] border border-[#EFE9DE]/15 bg-[#1C1A18] font-editorial text-[12px] text-[#EFE9DE]">
-                C
-              </span>
+              <CosignLogo size={20} tone="dark" framed className="shrink-0" />
               <span>Built with Cosign</span>
             </Link>
           </footer>

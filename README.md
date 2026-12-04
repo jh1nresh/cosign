@@ -3,6 +3,8 @@
 **The open-source Qwilr & PandaDoc alternative for agencies, design studios, and consultants.**  
 Ship architectural web proposals with client-selectable scope add-ons, tamper-evident SHA-256 e-signatures, and instant Stripe deposit checkout—self-hosted in 60 seconds with zero per-seat tax.
 
+**Live Demo:** **[cosign.jeezlabs.io](https://cosign.jeezlabs.io)** · [Client Proposal (`/p/demo`)](https://cosign.jeezlabs.io/p/demo) · [Signed Receipt](https://cosign.jeezlabs.io/p/solstice-commerce-replatform/receipt) · [Agency Studio (`/dashboard`)](https://cosign.jeezlabs.io/dashboard)
+
 ![Cosign landing page and interactive proposal preview](./docs/cosign-landing-unslop.png)
 
 ![Cosign client proposal monograph](./docs/cosign-proposal-unslop.png)
@@ -85,7 +87,7 @@ docker compose --profile postgres up -d
 | Variable | Default | Description |
 | --- | --- | --- |
 | `NEXT_PUBLIC_APP_URL` | `http://localhost:3105` | Canonical origin for Stripe return URLs & share links |
-| `COSIGN_DB_PATH` | `./data/cosign.db` | Embedded WAL SQLite database path |
+| `COSIGN_DB_PATH` | `./data/cosign.db` (`/tmp/cosign/cosign.db` on Vercel) | Embedded WAL SQLite database path |
 | `DATABASE_URL` | *(empty)* | Optional PostgreSQL DSN (see `db/schema.postgres.sql`) |
 | `COSIGN_ADMIN_TOKEN` | *(empty)* | Protects Studio UI & `/api/admin/*` (leave empty for local demo mode) |
 | `STRIPE_SECRET_KEY` | *(empty)* | Stripe secret key (`sk_test_...` / `sk_live_...`); simulator runs if unset |

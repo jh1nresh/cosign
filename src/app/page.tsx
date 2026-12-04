@@ -9,6 +9,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { LandingMiniProposal } from "@/components/LandingMiniProposal";
+import { CosignLogo } from "@/components/CosignLogo";
 
 const COMPARISON_ROWS = [
   {
@@ -82,9 +83,7 @@ export default function HomePage() {
             href="/"
             className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A66B]/60 rounded-[6px]"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-[#EFE9DE]/20 bg-[#1C1A18] font-editorial text-[16px] leading-none font-normal text-[#EFE9DE]">
-              C
-            </span>
+            <CosignLogo size={28} tone="dark" framed className="shrink-0" />
             <span className="text-[16px] leading-none font-medium tracking-[-0.01em] text-[#EFE9DE]">
               Cosign
             </span>
@@ -465,7 +464,10 @@ export default function HomePage() {
       <footer className="border-t border-[#EFE9DE]/[0.08] py-12">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 text-[13px] text-[#8A847A] sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <span className="font-medium text-[#EFE9DE]">Cosign</span>
+            <span className="inline-flex items-center gap-2 font-medium text-[#EFE9DE]">
+              <CosignLogo size={16} tone="dark" className="shrink-0" />
+              Cosign
+            </span>
             <span className="text-[#EFE9DE]/20">/</span>
             <span>Open-source proposals, e-signatures, and deposits</span>
           </div>

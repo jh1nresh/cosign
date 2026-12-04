@@ -10,9 +10,14 @@ let cachedDb: Database.Database | null = null;
 let cachedDbPath: string | null = null;
 
 export function getDbPath(): string {
-  return process.env.COSIGN_DB_PATH
-    ? path.resolve(process.env.COSIGN_DB_PATH)
-    : path.join(process.cwd(), "data", "cosign.db");
+  const explicitPath = process.env.COSIGN_DB_PATH?.trim();
+  if (explicitPath) {
+    return path.resolve(explicitPath);
+  }
+  if (process.env.VERCEL) {
+    return path.join("/tmp", "cosign", "cosign.db");
+  }
+  return path.join(process.cwd(), "data", "cosign.db");
 }
 
 export function resetDbConnectionForTests(): void {

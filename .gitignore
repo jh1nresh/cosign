@@ -5,6 +5,7 @@
 
 # Next.js build & caches
 /.next/
+/.vercel
 /out/
 /build/
 /dist/
